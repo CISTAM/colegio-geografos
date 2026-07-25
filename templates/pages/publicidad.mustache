@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Espacio de publicidad para consultoras y empresas del rubro geoespacial en el sitio del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Publicidad para Consultoras | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:2rem 0 3rem}
+        .why-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem}
+        .why-card i{color:var(--gold);font-size:1.2rem;margin-bottom:.9rem;display:block}
+        .why-card h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:.5rem}
+        .why-card p{font-size:.84rem;color:var(--muted)}
+
+        .slots-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
+        .slots-sub{color:var(--muted);font-size:.9rem;margin-bottom:1.8rem;max-width:640px}
+        .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.5rem}
+        .ad-slot{border:2px dashed var(--border);border-radius:var(--r);padding:2rem 1.4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:var(--muted)}
+        .ad-slot i{font-size:1.6rem;color:var(--gold-dim)}
+        .ad-slot strong{color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.9rem}
+        .ad-slot span{font-size:.76rem}
+
+        .cta-card{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:2.4rem;text-align:center;margin-top:1rem}
+        .cta-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:.8rem}
+        .cta-card p{color:var(--muted);font-size:.9rem;max-width:520px;margin:0 auto 1.6rem}
+        .btn-fill{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--gold),#a9781f);color:#1a1206;padding:.85rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s}
+        .btn-fill:hover{transform:translateY(-2px);box-shadow:0 10px 35px var(--gold-glow)}
+
+        @media(max-width:900px){.why-grid,.slot-grid{grid-template-columns:1fr 1fr}}
+        @media(max-width:600px){.why-grid,.slot-grid{grid-template-columns:1fr}main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<div class="page-header">
+    <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:1rem">Para empresas y consultoras</span>
+    <h1>Publicidad en el sitio<br>del <em>Colegio</em></h1>
+    <p>Este espacio conecta a consultoras, empresas y proveedores del rubro geoespacial con la comunidad de geógrafas y geógrafos profesionales de Chile, a cambio de un aporte que financia el trabajo gremial del Colegio.</p>
+</div>
+
+<main>
+    <div class="why-grid">
+        <div class="why-card">
+            <i class="fas fa-bullseye"></i>
+            <h3>Audiencia especializada</h3>
+            <p>Llega directo a quienes deciden o influyen en contrataciones de SIG, ordenamiento territorial, evaluación ambiental y consultoría afín.</p>
+        </div>
+        <div class="why-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>Financia al gremio</h3>
+            <p>Lo recaudado aporta directamente al funcionamiento del Colegio: boletines, charlas, capítulos regionales y el trabajo del Directorio.</p>
+        </div>
+        <div class="why-card">
+            <i class="fas fa-check-double"></i>
+            <h3>Espacio curado</h3>
+            <p>Solo empresas y consultoras del rubro geográfico y territorial, evaluadas por el Directorio antes de publicarse.</p>
+        </div>
+    </div>
+
+    <h2 class="slots-title">Espacios disponibles</h2>
+    <p class="slots-sub">Vista de referencia de dónde se ubicarían los espacios publicitarios en el sitio. Ningún anunciante ha sido confirmado todavía.</p>
+    <div class="slot-grid">
+        <div class="ad-slot">
+            <i class="fas fa-image"></i>
+            <strong>Banner en Institución</strong>
+            <span>Visible en las páginas de mayor tráfico gremial</span>
+        </div>
+        <div class="ad-slot">
+            <i class="fas fa-address-card"></i>
+            <strong>Ficha en directorio de consultoras</strong>
+            <span>Listado propio de proveedores del rubro</span>
+        </div>
+        <div class="ad-slot">
+            <i class="fas fa-envelope-open-text"></i>
+            <strong>Mención en Boletín</strong>
+            <span>Espacio auspiciador en las publicaciones del Colegio</span>
+        </div>
+    </div>
+
+    <div class="note-box">
+        <strong>Aún sin definir:</strong> precios, planes y condiciones de auspicio los debe fijar el
+        Directorio, este espacio es una propuesta de estructura, no una tarifa vigente. Tampoco existe
+        todavía un medio de pago habilitado en el sitio para este fin.
+    </div>
+
+    <div class="cta-card">
+        <h3>¿Tu empresa quiere auspiciar al Colegio?</h3>
+        <p>Escríbenos y coordinamos los detalles junto al Directorio Nacional.</p>
+        <a href="mailto:agcolegiodegeografosygeografas@gmail.com?subject=Publicidad%20en%20el%20sitio%20del%20Colegio" class="btn-fill"><i class="fas fa-paper-plane"></i>Contactar al Directorio</a>
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>

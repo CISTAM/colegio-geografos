@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Acerca del Colegio de Geógrafas y Geógrafos de Chile A.G.: historia, misión y rol gremial desde 1983.">
+    <title>Acerca de | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:860px;margin:0 auto;padding:4rem 2rem 6rem}
+        main h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:1.4rem;letter-spacing:-.02em}
+        main h1 em{font-style:normal;color:var(--gold)}
+        main p{color:var(--muted);font-size:1rem;margin-bottom:1.2rem;max-width:700px}
+        main h2{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:600;margin:2.6rem 0 1rem;color:var(--text)}
+        .fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.4rem}
+        .fact{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.4rem}
+        .fact strong{display:block;font-family:'Space Grotesk',sans-serif;color:var(--gold);font-size:1.5rem;margin-bottom:.3rem}
+        .fact span{font-size:.8rem;color:var(--muted)}
+        .quote{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.8rem;font-style:italic;margin:1.6rem 0}
+        @media(max-width:700px){.fact-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<main>
+    <h1>Una institución <em>con historia</em>, al servicio del gremio</h1>
+    <p>
+        El Colegio de Geógrafas y Geógrafos de Chile A.G. se constituyó legalmente el 27 de
+        diciembre de 1983 (publicado en el Diario Oficial el 30 de diciembre de ese año) como
+        Asociación Gremial N° 1153, y es miembro fundador de la Federación de Colegios
+        Profesionales de Chile.
+    </p>
+    <p>
+        Nuestro rol es facilitar la comunicación permanente con la comunidad geográfica
+        nacional e internacional, y representar los intereses profesionales de quienes ejercen
+        la geografía en Chile, ante instituciones públicas, privadas y la ciudadanía.
+    </p>
+
+    <div class="fact-grid">
+        <div class="fact"><strong>1983</strong><span>Año de constitución legal</span></div>
+        <div class="fact"><strong>1.500+</strong><span>Geógrafos y geógrafas titulados en Chile</span></div>
+        <div class="fact"><strong>261</strong><span>Colegiados registrados</span></div>
+    </div>
+
+    <div class="quote">
+        "Facilitar la comunicación permanente con la comunidad geográfica nacional e
+        internacional, fortaleciendo el rol del geógrafo y la geógrafa en el desarrollo del país."
+        <br><small style="color:var(--muted);font-style:normal">Misión del Colegio</small>
+    </div>
+
+    <h2>Qué hacemos</h2>
+    <p>
+        Como asociación gremial, organizamos y representamos a la comunidad geográfica
+        profesional: mantenemos estatutos y un directorio elegido democráticamente por los
+        socios, difundimos ofertas laborales del rubro, publicamos material producido por
+        geógrafos y geógrafas chilenos, y damos seguimiento a las actas de nuestras reuniones
+        y asambleas.
+    </p>
+
+    <div class="note-box">
+        <strong>Nota:</strong> esta página es parte de una propuesta de diseño para modernizar
+        la presencia web del Colegio, actualmente alojada en un sitio Weebly. La información
+        institucional (estatutos, directiva vigente, actas) debe ser revisada y completada por
+        la directiva antes de cualquier publicación oficial.
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Registro Nacional de Geógrafas y Geógrafos colegiados de Chile: verifica una colegiatura por su número único.">
+    <title>Registro Nacional | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        .page-header{text-align:center;max-width:900px}
+        .page-header p{margin:0 auto}
+
+        main{max-width:700px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .search-box{display:flex;gap:.7rem;margin:2rem 0}
+        .search-box input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;color:var(--text);font-size:.9rem;font-family:'JetBrains Mono',monospace}
+        .search-box input::placeholder{color:#5a6b80;font-family:'Inter',sans-serif}
+        .search-box button{background:var(--gold);border:none;color:#1a1206;border-radius:8px;padding:.9rem 1.5rem;font-weight:700;font-size:.85rem;cursor:pointer}
+        .search-box button:hover{background:#e0bc63}
+
+        .result{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;display:none;gap:1rem;align-items:flex-start}
+        .result.show{display:flex}
+        .result.found{border-color:rgba(45,212,191,.4)}
+        .result.notfound{border-color:rgba(217,83,79,.4)}
+        .result-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+        .result.found .result-ico{background:var(--teal-dim);color:var(--teal)}
+        .result.notfound .result-ico{background:rgba(217,83,79,.12);color:#d9534f}
+        .result-txt strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.3rem}
+        .result-txt span{display:block;font-size:.85rem;color:var(--muted)}
+        .result-txt .id-tag{font-family:'JetBrains Mono',monospace;color:var(--gold);margin-top:.4rem;display:inline-block}
+
+        .demo-list{margin-top:2.6rem}
+        .demo-list h3{font-family:'Space Grotesk',sans-serif;font-size:.9rem;margin-bottom:.8rem;color:var(--muted)}
+        .demo-chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:.4rem .9rem;margin:.2rem .3rem .2rem 0;cursor:pointer;color:var(--gold)}
+        .demo-chip:hover{border-color:var(--gold)}
+
+        @media(max-width:600px){main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Registro Nacional</div>
+    <h1>Registro Nacional de <em>Colegiados</em></h1>
+    <p>Verifica una colegiatura por su número único de registro (no por RUT), para proteger los datos personales de cada socio y socia.</p>
+</div>
+
+<main>
+    <div class="search-box">
+        <input type="text" id="buscarId" placeholder="Ej: CGG-2026-0001" autocomplete="off">
+        <button id="buscarBtn"><i class="fas fa-magnifying-glass"></i> Buscar</button>
+    </div>
+
+    <div class="result" id="resultado"></div>
+
+    <div class="demo-list">
+        <h3>Prueba con estos IDs de ejemplo:</h3>
+        <span class="demo-chip" data-id="CGG-2026-0001">CGG-2026-0001</span>
+        <span class="demo-chip" data-id="CGG-2026-0002">CGG-2026-0002</span>
+        <span class="demo-chip" data-id="CGG-1998-0143">CGG-1998-0143</span>
+    </div>
+
+    <div class="note-box">
+        <strong>Esto es una demo:</strong> los tres registros de ejemplo son ficticios, para mostrar cómo
+        funcionaría la búsqueda. El Registro Nacional real se poblaría con cada persona que complete su
+        incorporación en <a href="unete.html" style="color:var(--gold)">Únete al Colegio</a>, una vez que la
+        directiva revise su título profesional y le asigne su número único. No hay datos reales de
+        colegiados en esta demo.
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+// Datos de EJEMPLO únicamente: no son colegiados reales.
+const REGISTRO_DEMO = {
+    'CGG-2026-0001': { nombre: 'Ejemplo Socio 1', estado: 'Activo', capitulo: 'Metropolitana de Santiago', desde: 2026 },
+    'CGG-2026-0002': { nombre: 'Ejemplo Socia 2', estado: 'Activo', capitulo: 'Valparaíso', desde: 2026 },
+    'CGG-1998-0143': { nombre: 'Ejemplo Socio 3', estado: 'Activo', capitulo: 'Atacama', desde: 1998 },
+};
+
+const input = document.getElementById('buscarId');
+const resultado = document.getElementById('resultado');
+
+function buscar() {
+    const id = input.value.trim().toUpperCase();
+    if (!id) return;
+    const registro = REGISTRO_DEMO[id];
+
+    resultado.classList.add('show');
+    if (registro) {
+        resultado.className = 'result show found';
+        resultado.innerHTML = `
+            <div class="result-ico"><i class="fas fa-circle-check"></i></div>
+            <div class="result-txt">
+                <strong>${registro.nombre}</strong>
+                <span>${registro.estado} · Capítulo ${registro.capitulo} · Colegiado/a desde ${registro.desde}</span>
+                <span class="id-tag">${id}</span>
+            </div>
+        `;
+    } else {
+        resultado.className = 'result show notfound';
+        resultado.innerHTML = `
+            <div class="result-ico"><i class="fas fa-circle-xmark"></i></div>
+            <div class="result-txt">
+                <strong>No se encontró ese número de colegiado</strong>
+                <span>Revisa que el ID esté bien escrito, o consulta directamente al correo oficial del Colegio.</span>
+            </div>
+        `;
+    }
+}
+
+document.getElementById('buscarBtn').addEventListener('click', buscar);
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') buscar(); });
+document.querySelectorAll('.demo-chip').forEach((chip) => {
+    chip.addEventListener('click', () => { input.value = chip.dataset.id; buscar(); });
+});
+</script>
+
+</body>
+</html>

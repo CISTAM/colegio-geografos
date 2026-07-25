@@ -1,0 +1,9 @@
+<script>
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,20,32,.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)';
+});
+</script>

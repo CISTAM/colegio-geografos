@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Institución: historia, autoridades, comisiones técnicas, tribunal ético y documentos del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Institución | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/img/logo_completoV2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#0a1420;--bg2:#0d1c2e;--bg3:#122438;
+            --gold:#d4a843;--gold-dim:rgba(212,168,67,.12);--gold-glow:rgba(212,168,67,.35);
+            --teal:#2dd4bf;--teal-dim:rgba(45,212,191,.12);
+            --text:#eef2f7;--muted:#8ba0b8;
+            --border:rgba(212,168,67,.15);--r:12px
+        }
+        html{scroll-behavior:smooth}
+        body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+        body::before{
+            content:'';
+            position:fixed;
+            inset:0;
+            margin:auto;
+            width:min(85vmin,820px);
+            height:min(85vmin,820px);
+            background:url('assets/img/logo_completoV2.png') center/contain no-repeat;
+            opacity:.035;
+            pointer-events:none;
+            z-index:-1;
+        }
+        a{color:inherit}
+
+        .mockup-banner{background:var(--gold);color:#1a1206;text-align:center;font-size:.8rem;font-weight:600;padding:.55rem 1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+        nav{position:sticky;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+        .logo-text{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:700;color:var(--text);line-height:1.2}
+        .logo-text small{display:block;font-size:.62rem;font-weight:400;color:var(--muted);letter-spacing:.03em}
+        .logo-text span{color:var(--gold)}
+        .nav-links{display:flex;gap:1.3rem;list-style:none;align-items:center}
+        .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .3s;position:relative;white-space:nowrap}
+        .nav-links a:hover{color:var(--gold)}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),#a9781f) !important;color:#1a1206 !important;padding:.5rem 1.1rem;border-radius:7px;font-weight:700 !important}
+        .nav-cta:hover{box-shadow:0 4px 22px var(--gold-glow);transform:translateY(-1px)}
+        .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+        .back{font-size:.85rem;color:var(--muted);text-decoration:none}
+        .back:hover{color:var(--gold)}
+        .has-dropdown{position:relative}
+        .mega-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.9rem;margin-top:1rem;box-shadow:0 20px 60px rgba(0,0,0,.45);min-width:520px;grid-template-columns:1fr 1fr;gap:.2rem;z-index:50}
+        .has-dropdown:hover .mega-dropdown,.has-dropdown:focus-within .mega-dropdown{display:grid}
+        .mega-dropdown a{display:flex;align-items:center;gap:.65rem;padding:.65rem .8rem;border-radius:8px;font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+        .mega-dropdown a:hover{background:var(--gold-dim);color:var(--gold)}
+        .mega-dropdown a i{color:var(--gold);font-size:.78rem;width:16px;text-align:center;flex-shrink:0}
+        @media(max-width:1180px){
+            .nav-links{display:none}.nav-toggle{display:block}
+            .mega-dropdown{display:block !important;position:static;transform:none;background:none;border:none;box-shadow:none;padding:.2rem 0 .3rem 1.1rem;margin-top:.3rem;grid-template-columns:1fr}
+            .mega-dropdown a{padding:.5rem 0}
+        }
+
+        .page-header{padding:4rem 2.5rem 1rem;max-width:1100px;margin:0 auto}
+        .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:1.2rem}
+        .breadcrumb a{color:var(--muted);text-decoration:none}
+        .breadcrumb a:hover{color:var(--gold)}
+        .page-header h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem}
+        .page-header h1 em{font-style:normal;color:var(--gold)}
+        .page-header p{color:var(--muted);max-width:660px;font-size:1rem}
+        @media(max-width:600px){.page-header{padding:3rem 1.5rem 1rem}}
+
+        .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7;margin:1.6rem 0}
+        .note-box strong{color:var(--gold)}
+
+        .inst-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+        .inst-tag::before{content:'';width:22px;height:1px;background:var(--gold)}
+    </style>
+
+    <style>
+        /* ── LAYOUT ── */
+        .inst-layout{max-width:1200px;margin:0 auto;padding:0 2.5rem 6rem;display:grid;grid-template-columns:240px 1fr;gap:3.5rem;align-items:start}
+        .side-nav{position:sticky;top:100px;display:flex;flex-direction:column;gap:.15rem}
+        .side-nav a{font-size:.82rem;color:var(--muted);text-decoration:none;padding:.55rem .8rem;border-radius:8px;border-left:2px solid transparent;transition:all .25s}
+        .side-nav a:hover{color:var(--gold);border-left-color:var(--gold);background:var(--gold-dim)}
+
+        .inst-section{padding-top:1rem;margin-bottom:5rem;scroll-margin-top:90px}
+        .inst-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:1.2rem}
+        .inst-section p{color:var(--muted);margin-bottom:1rem;max-width:760px}
+        .inst-section p strong{color:var(--text)}
+
+        /* Timeline (Historia) */
+        .timeline{display:flex;flex-direction:column;gap:0;margin-top:1.6rem}
+        .tl-item{display:grid;grid-template-columns:90px 1fr;gap:1.4rem;padding:1.1rem 0;border-left:2px solid var(--border);margin-left:6px;padding-left:1.6rem;position:relative}
+        .tl-item::before{content:'';position:absolute;left:-7px;top:1.4rem;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+        .tl-year{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);font-size:.95rem}
+        .tl-item p{margin-bottom:0}
+
+        /* Autoridades */
+        .auth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+        .auth-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem}
+        .auth-card .role{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+        .auth-card .name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem}
+        .auth-sub{font-size:.7rem;color:var(--muted);margin:1.6rem 0 .6rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}
+
+        /* Comité */
+        .com-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+        .com-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem}
+        .com-card h4{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:600;margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+        .com-card h4 i{color:var(--teal)}
+        .com-card p{font-size:.83rem;color:var(--muted);margin:0}
+
+        /* Documentos / Medios lists */
+        .doc-list,.medios-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.4rem}
+        .doc-item,.medio-item{display:flex;align-items:flex-start;gap:1rem;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem}
+        .doc-ico,.medio-ico{width:38px;height:38px;border-radius:9px;background:var(--gold-dim);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem}
+        .doc-txt strong,.medio-txt strong{display:block;font-size:.9rem;font-family:'Space Grotesk',sans-serif;margin-bottom:.15rem}
+        .doc-txt span,.medio-txt span{font-size:.78rem;color:var(--muted)}
+        .medio-txt a{color:var(--gold);text-decoration:none;font-size:.8rem}
+        .medio-txt a:hover{text-decoration:underline}
+        .pend-tag{font-size:.66rem;font-family:'JetBrains Mono',monospace;color:var(--muted);background:rgba(255,255,255,.05);border-radius:20px;padding:.15rem .6rem;margin-left:.5rem}
+
+        /* Consulta de colegiados */
+        .search-mock{display:flex;gap:.7rem;margin-top:1.4rem;max-width:480px}
+        .search-mock input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--text);font-size:.88rem}
+        .search-mock input::placeholder{color:var(--muted)}
+        .search-mock button{background:var(--gold-dim);border:1px solid rgba(212,168,67,.3);color:var(--gold);border-radius:8px;padding:.8rem 1.3rem;font-weight:600;font-size:.85rem;cursor:pointer}
+
+        @media(max-width:900px){
+            .inst-layout{grid-template-columns:1fr}
+            .side-nav{position:static;flex-direction:row;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+            .side-nav a{border-left:none;border:1px solid var(--border)}
+            .auth-grid,.com-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+
+<div class="mockup-banner"><i class="fas fa-triangle-exclamation"></i>&nbsp; Propuesta de sitio: mockup para revisión de la directiva, no es el sitio oficial del Colegio</div>
+
+<nav id="navbar">
+    <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo_completoV2.png" alt="Sello del Colegio de Geógrafas y Geógrafos de Chile A.G." width="36" height="36">
+        <span class="logo-text">Colegio de <span>Geógrafas y Geógrafos</span> de Chile<small>Asociación Gremial · desde 1983</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li class="has-dropdown">
+            <a href="institucion.html">Institución <i class="fas fa-chevron-down" style="font-size:.6rem"></i></a>
+            <div class="mega-dropdown">
+                <a href="institucion.html#historia"><i class="fas fa-scroll"></i>Historia del Colegio</a>
+                <a href="institucion.html#autoridades"><i class="fas fa-users-rectangle"></i>Autoridades</a>
+                <a href="institucion.html#comite"><i class="fas fa-people-group"></i>Comité</a>
+                <a href="institucion.html#premio-nacional"><i class="fas fa-trophy"></i>Premio Nacional de Geografía</a>
+                <a href="institucion.html#premios"><i class="fas fa-award"></i>Premios y Distinciones</a>
+                <a href="registro.html"><i class="fas fa-id-card"></i>Consulta de Colegiados</a>
+                <a href="institucion.html#tribunal-etico"><i class="fas fa-scale-balanced"></i>Tribunal Ético Nacional</a>
+                <a href="institucion.html#documentos"><i class="fas fa-file-lines"></i>Documentos</a>
+                <a href="institucion.html#medios"><i class="fas fa-newspaper"></i>Medios</a>
+            </div>
+        </li>
+        <li><a href="regiones.html">Capítulos Regionales</a></li>
+        <li><a href="index.html#quienes">Quiénes somos</a></li>
+        <li><a href="index.html#campo">Campo laboral</a></li>
+        <li><a href="estudios.html">Estudios</a></li>
+        <li><a href="index.html#beneficios">Beneficios</a></li>
+        <li><a href="publicidad.html">Publicidad</a></li>
+        <li><a href="unete.html" class="nav-cta">Asociarme</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+</nav>
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Institución</div>
+    <h1>La institución <em>en detalle</em></h1>
+    <p>Historia, autoridades, comisiones técnicas y documentos del Colegio de Geógrafas y Geógrafos de Chile A.G., basados en su documentación gremial vigente a junio de 2026.</p>
+</div>
+
+<div class="inst-layout">
+    <nav class="side-nav">
+        <a href="#historia">Historia del Colegio</a>
+        <a href="#autoridades">Autoridades</a>
+        <a href="#comite">Comité</a>
+        <a href="#premio-nacional">Premio Nacional de Geografía</a>
+        <a href="#premios">Premios y Distinciones</a>
+        <a href="registro.html">Consulta de Colegiados</a>
+        <a href="#tribunal-etico">Tribunal Ético Nacional</a>
+        <a href="#documentos">Documentos</a>
+        <a href="index.html#beneficios">Beneficios</a>
+        <a href="#medios">Medios</a>
+    </nav>
+
+    <div>
+        <!-- HISTORIA -->
+        <section class="inst-section" id="historia">
+            <div class="inst-tag">Desde 1983</div>
+            <h2>Historia del Colegio</h2>
+            <p>De la constitución legal a la reactivación gremial que llevó a la Política del Colegio al 2050.</p>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="tl-year">1983</div>
+                    <p>Constitución legal del Colegio el 27 de diciembre, publicada en el Diario Oficial el 30 de diciembre, como <strong>Asociación Gremial N° 1153</strong>. El Colegio es miembro fundador de la <strong>Federación de Colegios Profesionales de Chile</strong>.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">Ene 2026</div>
+                    <p>Jornada de Trabajo del 24 de enero, con un grupo transversal de geógrafas y geógrafos: punto de partida de la reactivación del gremio.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">2026</div>
+                    <p><strong>Boletín N°1-2026, "Prospectiva del Colegio"</strong>, a partir de un conversatorio realizado en la Facultad de Arquitectura y Urbanismo (FAU) de la Universidad de Chile, seguido del <strong>Boletín N°2-2026, "Geógrafas"</strong>, centrado en cerrar las brechas de género en el ejercicio de la profesión.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">20 jun 2026</div>
+                    <p>La Asamblea Ordinaria aprueba la <strong>Política del Colegio de Geógrafas y Geógrafos de Chile al 2050</strong>, la carta de navegación estratégica del gremio hacia los próximos 25 años.</p>
+                </div>
+            </div>
+            <p style="margin-top:1.6rem">El Colegio coexiste de forma armónica y colaborativa con entidades de fines complementarios, como la Asociación de Geógrafas Chile y la Sociedad Chilena de Ciencias Geográficas (SOCHIGEO).</p>
+        </section>
+
+        <!-- AUTORIDADES -->
+        <section class="inst-section" id="autoridades">
+            <div class="inst-tag">Gobernanza</div>
+            <h2>Autoridades</h2>
+            <p>El Directorio es el órgano ejecutivo responsable de la administración y representación pública del gremio. Elegido por la Asamblea General de Socios y Socias Activas.</p>
+            <div class="note-box"><strong>Nota:</strong> directorio vigente según la Primera Asamblea Ordinaria (junio de 2026). Se actualizará en cada renovación de cargos.</div>
+            <div class="auth-sub">Directorio: Titulares</div>
+            <div class="auth-grid">
+                <div class="auth-card"><div class="role">Presidenta</div><div class="name">María Ester Arancibia</div></div>
+                <div class="auth-card"><div class="role">Vicepresidente</div><div class="name">Ricardo Andrés Arce</div></div>
+                <div class="auth-card"><div class="role">Secretaria</div><div class="name">Canty Victoria González</div></div>
+                <div class="auth-card"><div class="role">Tesorero</div><div class="name">Oscar Roberto Liendo</div></div>
+                <div class="auth-card"><div class="role">Director</div><div class="name">Pablo Andrés Sarricolea</div></div>
+            </div>
+            <div class="auth-sub">Suplentes</div>
+            <div class="auth-grid">
+                <div class="auth-card"><div class="role">Suplente</div><div class="name">Catalina Lea Vásquez</div></div>
+                <div class="auth-card"><div class="role">Suplente</div><div class="name">Jorge Roberto Cuche</div></div>
+            </div>
+            <div class="auth-sub">Comisión Revisora de Cuentas</div>
+            <div class="auth-grid">
+                <div class="auth-card"><div class="role">Integrante</div><div class="name">María Teresa Peñaloza</div></div>
+                <div class="auth-card"><div class="role">Integrante</div><div class="name">Gabriel Waldo Vega</div></div>
+                <div class="auth-card"><div class="role">Integrante</div><div class="name">Esteban Luis Vojkovic</div></div>
+            </div>
+        </section>
+
+        <!-- COMITÉ -->
+        <section class="inst-section" id="comite">
+            <div class="inst-tag">Trabajo técnico</div>
+            <h2>Comité: Comisiones Técnicas</h2>
+            <p>El trabajo operativo del Colegio se organiza en seis comisiones técnicas, cada una con al menos 3 integrantes. Sus nombres son referenciales y pueden ajustarse según las necesidades del Colegio.</p>
+            <div class="com-grid">
+                <div class="com-card"><h4><i class="fas fa-people-roof"></i>Gobernanza y Cohesión Socio-Territorial</h4><p>Fomento de la participación ciudadana y la descentralización para reducir brechas y mejorar el acceso equitativo al bienestar espacial.</p></div>
+                <div class="com-card"><h4><i class="fas fa-triangle-exclamation"></i>Gestión del Riesgo de Desastres</h4><p>Promoción de enfoques preventivos, resiliencia y planificación adaptativa ante amenazas, para proteger la vida y la infraestructura.</p></div>
+                <div class="com-card"><h4><i class="fas fa-tractor"></i>Integración Urbano-Rural y Nueva Ruralidad</h4><p>Planificación del crecimiento urbano regulado que proteja la soberanía alimentaria y fortalezca la calidad de vida en entornos rurales.</p></div>
+                <div class="com-card"><h4><i class="fas fa-leaf"></i>Conservación y Desarrollo Sostenible</h4><p>Ordenamiento y planificación ambiental para el resguardo de la biodiversidad y los servicios hídricos, en armonía con las actividades productivas.</p></div>
+                <div class="com-card"><h4><i class="fas fa-satellite"></i>Geotecnologías e Inteligencia Territorial</h4><p>Uso ético y avanzado de Sistemas de Información Geográfica (SIG), teledetección y ciencia de datos espaciales para diagnósticos públicos y privados.</p></div>
+                <div class="com-card"><h4><i class="fas fa-briefcase"></i>Geografía Profesional y Trabajo Decente</h4><p>Promoción de la valoración profesional, la formación universitaria adecuada al mercado laboral y condiciones laborales justas con paridad de género.</p></div>
+            </div>
+            <p style="margin-top:1.8rem"><strong>Capítulos Regionales Autónomos:</strong> el trabajo del Colegio se descentraliza a través de capítulos regionales, como el activo <strong>Colegio de Geógrafas y Geógrafos de la Región de Valparaíso A.G.</strong> y el <strong>Capítulo Regional de Atacama</strong>. <a href="regiones.html" style="color:var(--gold)">Ver el mapa nacional de capítulos →</a></p>
+        </section>
+
+        <!-- PREMIO NACIONAL -->
+        <section class="inst-section" id="premio-nacional">
+            <div class="inst-tag">En desarrollo</div>
+            <h2>Premio Nacional de Geografía</h2>
+            <div class="note-box">
+                <strong>Contenido pendiente:</strong> el Colegio aún no ha formalizado un Premio Nacional de Geografía. La Política del Colegio al 2050 sí contempla, como meta de largo plazo, avanzar en el reconocimiento del quehacer geográfico y en un sello de calidad y ética de la información espacial (ver sección 11.3 de la Política). Este espacio quedará disponible para cuando la directiva defina y apruebe las bases de un premio formal.
+            </div>
+        </section>
+
+        <!-- PREMIOS Y DISTINCIONES -->
+        <section class="inst-section" id="premios">
+            <div class="inst-tag">Reconocimiento gremial</div>
+            <h2>Premios y Distinciones</h2>
+            <p>El Colegio tiene en desarrollo un <strong>Reglamento de Premios y Distinciones</strong>, orientado a reconocer a colegas que ya no están en ejercicio activo de la profesión (jubilados, retirados o en casas de reposo) por su aporte histórico al Colegio y a la disciplina.</p>
+            <div class="note-box"><strong>Estado:</strong> propuesta en revisión por el Directorio, aún sin reglamento aprobado ni distinciones entregadas.</div>
+        </section>
+
+        <!-- CONSULTA DE COLEGIADOS -->
+        <section class="inst-section" id="consulta-colegiados">
+            <div class="inst-tag">Registro Nacional</div>
+            <h2>Consulta de Colegiados</h2>
+            <p>Cada socio y socia recibe, al incorporarse, un número de colegiado único (no su RUT) para proteger sus datos personales. Con ese número se puede verificar públicamente una colegiatura en el <strong>Registro Nacional</strong>.</p>
+            <div class="search-mock" onclick="window.location.href='registro.html'">
+                <input type="text" placeholder="Ej: CGG-2026-0001" readonly style="cursor:pointer">
+                <button onclick="window.location.href='registro.html'">Ir al Registro</button>
+            </div>
+            <p style="margin-top:1.2rem;font-size:.85rem">La búsqueda hoy funciona con datos de ejemplo: el registro real se irá completando con quienes se incorporen desde <a href="unete.html" style="color:var(--gold)">Únete al Colegio</a>.</p>
+        </section>
+
+        <!-- TRIBUNAL ÉTICO -->
+        <section class="inst-section" id="tribunal-etico">
+            <div class="inst-tag">Ética profesional</div>
+            <h2>Tribunal Ético Nacional</h2>
+            <p>Organismo independiente del Directorio que vela por el cumplimiento del Código de Ética Profesional en el ejercicio de la ciencia geográfica, según los estatutos del Colegio.</p>
+            <div class="note-box">
+                <strong>En curso:</strong> la actualización del código de ética es una de las metas de corto plazo de la Política del Colegio (horizonte 2026-2028), como herramienta esencial para cumplir sus principios. La composición actual del Tribunal y el texto vigente del código quedan pendientes de confirmación por la directiva.
+            </div>
+        </section>
+
+        <!-- DOCUMENTOS -->
+        <section class="inst-section" id="documentos">
+            <div class="inst-tag">Transparencia</div>
+            <h2>Documentos</h2>
+            <p>Documentos oficiales del Colegio disponibles a la fecha:</p>
+            <div class="doc-list">
+                <div class="doc-item">
+                    <div class="doc-ico"><i class="fas fa-file-lines"></i></div>
+                    <div class="doc-txt"><strong>Política del Colegio de Geógrafas y Geógrafos de Chile al 2050</strong><span>Aprobada en Asamblea Ordinaria del 20 de junio de 2026 <span class="pend-tag">PDF a cargar por la directiva</span></span></div>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-ico"><i class="fas fa-newspaper"></i></div>
+                    <div class="doc-txt"><strong>Boletín N°1-2026: Prospectiva del Colegio</strong><span>Conversatorio realizado en la FAU, Universidad de Chile <span class="pend-tag">PDF a cargar por la directiva</span></span></div>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-ico"><i class="fas fa-newspaper"></i></div>
+                    <div class="doc-txt"><strong>Boletín N°2-2026: Geógrafas</strong><span>Publicación sobre brechas e igualdad de género en la profesión <span class="pend-tag">PDF a cargar por la directiva</span></span></div>
+                </div>
+                <div class="doc-item">
+                    <div class="doc-ico"><i class="fas fa-file-contract"></i></div>
+                    <div class="doc-txt"><strong>Estatutos del Colegio</strong><span>Su modificación está en curso, posterior a la aprobación de la Política <span class="pend-tag">Contenido a cargo de la directiva</span></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEDIOS -->
+        <section class="inst-section" id="medios">
+            <div class="inst-tag">Presencia pública</div>
+            <h2>Medios</h2>
+            <p>Columnas de opinión, boletines y contenido audiovisual producido por socios y socias del Colegio.</p>
+            <div class="medios-list">
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fab fa-youtube"></i></div>
+                    <div class="medio-txt"><strong>Geografía Profesional en Chile</strong><span>Canal de YouTube con entrevistas a geógrafas y geógrafos sobre su ejercicio profesional. </span><a href="https://www.youtube.com/@GeografiaProfesionalenChile" target="_blank" rel="noopener">youtube.com/@GeografiaProfesionalenChile</a></div>
+                </div>
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fas fa-pen-nib"></i></div>
+                    <div class="medio-txt"><strong>Cuando el calor extremo llegó para quedarse</strong><span>Columna de opinión, BioBioChile · Pablo Sarricolea, enero de 2026 · </span><a href="https://www.biobiochile.cl/noticias/opinion/tuvoz/2026/01/13/cuando-el-calor-extremo-llego-para-quedarse.shtml" target="_blank" rel="noopener">ver columna</a></div>
+                </div>
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fas fa-pen-nib"></i></div>
+                    <div class="medio-txt"><strong>Planificación y ordenamiento territorial para prevenir desastres por incendios forestales</strong><span>Columna de opinión, BioBioChile · María Ester Arancibia, enero de 2026 · </span><a href="https://www.biobiochile.cl/noticias/opinion/tuvoz/2026/01/22/planificacion-y-ordenamiento-territorial-para-prevenir-desastres-por-incendios-forestales.shtml" target="_blank" rel="noopener">ver columna</a></div>
+                </div>
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fas fa-pen-nib"></i></div>
+                    <div class="medio-txt"><strong>La geografía profesional, su colegio y sus desafíos</strong><span>Le Monde diplomatique, edición chilena · María Ester Arancibia, Oscar Liendo Palma y José Orellana Yáñez, 28 de febrero de 2026</span></div>
+                </div>
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fas fa-book"></i></div>
+                    <div class="medio-txt"><strong>Geografía Humana del Turismo en Montaña: Territorios, Saberes y Desafíos Contemporáneos</strong><span>Libro elaborado por el socio del Colegio Pablo Rebolledo</span></div>
+                </div>
+                <div class="medio-item">
+                    <div class="medio-ico"><i class="fas fa-chalkboard-user"></i></div>
+                    <div class="medio-txt"><strong>Ciclo de Charlas de Geografía Profesional</strong><span>Desarrollado junto a la Universidad de Chile, junio de 2026</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer style="background:#060c15;border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;color:var(--muted);font-size:.8rem">
+    <a href="index.html" style="color:var(--muted);text-decoration:none">Inicio</a> · <a href="acerca-de.html" style="color:var(--muted);text-decoration:none">Acerca de</a> · <a href="privacidad.html" style="color:var(--muted);text-decoration:none">Política de Privacidad</a>
+    <div style="margin-top:.6rem">Propuesta de diseño, no reemplaza el sitio oficial vigente</div>
+</footer>
+
+<script>
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,20,32,.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)';
+});
+</script>
+
+</body>
+</html>

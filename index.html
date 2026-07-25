@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="description" content="Colegio de Geógrafas y Geógrafos de Chile A.G.: Asociación gremial que representa a la geografía profesional chilena desde 1983. Propuesta de nuevo sitio institucional.">
+    <title>Colegio de Geógrafas y Geógrafos de Chile A.G. · Propuesta de sitio</title>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Colegio de Geógrafos y Geógrafas de Chile A.G. — Asociación gremial que representa a la geografía profesional chilena desde 1983. Propuesta de nuevo sitio institucional.">
-    <title>Colegio de Geógrafos y Geógrafas de Chile A.G. · Propuesta de sitio</title>
+    <link rel="icon" type="image/png" href="assets/img/logo_completoV2.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,29 +24,74 @@
         }
         html{scroll-behavior:smooth}
         body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
-        ::-webkit-scrollbar{width:5px}
-        ::-webkit-scrollbar-track{background:var(--bg)}
-        ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+        body::before{
+            content:'';
+            position:fixed;
+            inset:0;
+            margin:auto;
+            width:min(85vmin,820px);
+            height:min(85vmin,820px);
+            background:url('assets/img/logo_completoV2.png') center/contain no-repeat;
+            opacity:.035;
+            pointer-events:none;
+            z-index:-1;
+        }
+        a{color:inherit}
 
-        /* ── AVISO DE PROPUESTA ── */
         .mockup-banner{background:var(--gold);color:#1a1206;text-align:center;font-size:.8rem;font-weight:600;padding:.55rem 1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
 
-        /* ── NAV ── */
-        nav{position:sticky;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:rgba(10,20,32,0)}
-        nav.scrolled{background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.8rem 2.5rem}
+        nav{position:sticky;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
         .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
         .logo-text{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:700;color:var(--text);line-height:1.2}
         .logo-text small{display:block;font-size:.62rem;font-weight:400;color:var(--muted);letter-spacing:.03em}
         .logo-text span{color:var(--gold)}
-        .nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
-        .nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;transition:color .3s;position:relative}
-        .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+        .nav-links{display:flex;gap:1.3rem;list-style:none;align-items:center}
+        .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .3s;position:relative;white-space:nowrap}
         .nav-links a:hover{color:var(--gold)}
-        .nav-links a:hover::after{width:100%}
-        .nav-cta{background:linear-gradient(135deg,var(--gold),#a9781f) !important;color:#1a1206 !important;padding:.5rem 1.2rem;border-radius:7px;font-weight:700 !important}
-        .nav-cta::after{display:none !important}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),#a9781f) !important;color:#1a1206 !important;padding:.5rem 1.1rem;border-radius:7px;font-weight:700 !important}
         .nav-cta:hover{box-shadow:0 4px 22px var(--gold-glow);transform:translateY(-1px)}
         .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+        .back{font-size:.85rem;color:var(--muted);text-decoration:none}
+        .back:hover{color:var(--gold)}
+        .has-dropdown{position:relative}
+        .mega-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.9rem;margin-top:1rem;box-shadow:0 20px 60px rgba(0,0,0,.45);min-width:520px;grid-template-columns:1fr 1fr;gap:.2rem;z-index:50}
+        .has-dropdown:hover .mega-dropdown,.has-dropdown:focus-within .mega-dropdown{display:grid}
+        .mega-dropdown a{display:flex;align-items:center;gap:.65rem;padding:.65rem .8rem;border-radius:8px;font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+        .mega-dropdown a:hover{background:var(--gold-dim);color:var(--gold)}
+        .mega-dropdown a i{color:var(--gold);font-size:.78rem;width:16px;text-align:center;flex-shrink:0}
+        @media(max-width:1180px){
+            .nav-links{display:none}.nav-toggle{display:block}
+            .mega-dropdown{display:block !important;position:static;transform:none;background:none;border:none;box-shadow:none;padding:.2rem 0 .3rem 1.1rem;margin-top:.3rem;grid-template-columns:1fr}
+            .mega-dropdown a{padding:.5rem 0}
+        }
+
+        .page-header{padding:4rem 2.5rem 1rem;max-width:1100px;margin:0 auto}
+        .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:1.2rem}
+        .breadcrumb a{color:var(--muted);text-decoration:none}
+        .breadcrumb a:hover{color:var(--gold)}
+        .page-header h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem}
+        .page-header h1 em{font-style:normal;color:var(--gold)}
+        .page-header p{color:var(--muted);max-width:660px;font-size:1rem}
+        @media(max-width:600px){.page-header{padding:3rem 1.5rem 1rem}}
+
+        .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7;margin:1.6rem 0}
+        .note-box strong{color:var(--gold)}
+
+        .inst-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+        .inst-tag::before{content:'';width:22px;height:1px;background:var(--gold)}
+    </style>
+
+    <style>
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+        /* En el home la nav es transparente y se solidifica al hacer scroll */
+        nav{transition:all .4s;background:rgba(10,20,32,0)}
+        nav.scrolled{background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.8rem 2.5rem}
+        .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta::after{display:none !important}
 
         /* ── HERO ── */
         #hero{position:relative;padding:5rem 2.5rem 6rem;overflow:hidden}
@@ -116,7 +163,6 @@
         .rec-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;text-align:center;position:relative}
         .rec-ico{width:42px;height:42px;border-radius:10px;background:var(--teal-dim);color:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;font-size:1rem}
         .rec-card h4{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;margin-bottom:.4rem}
-        .rec-pend{font-size:.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,.04);border-radius:20px;padding:.2rem .65rem;display:inline-block;margin-top:.5rem}
 
         /* ── AFILIACIÓN ── */
         #afiliacion{background:var(--bg2)}
@@ -139,8 +185,6 @@
         .c-ico{width:40px;height:40px;border-radius:10px;background:var(--gold-dim);border:1px solid rgba(212,168,67,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:.85rem}
         .c-txt p:first-child{font-size:.75rem;color:var(--muted);margin-bottom:.15rem}
         .c-txt p:last-child{font-size:.9rem;font-weight:500}
-        .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.6rem;font-size:.83rem;color:var(--muted);line-height:1.7}
-        .note-box strong{color:var(--gold)}
 
         /* ── FOOTER ── */
         footer{background:#060c15;border-top:1px solid var(--border);padding:3rem 2.5rem 1.6rem}
@@ -158,8 +202,7 @@
         .footer-legal a:hover{color:var(--gold)}
 
         /* ── RESPONSIVE ── */
-        @media(max-width:900px){
-            .nav-links{display:none}.nav-toggle{display:block}
+        @media(max-width:960px){
             .qs-grid,.af-grid,.ct-grid{grid-template-columns:1fr}
             .ben-grid,.campo-grid{grid-template-columns:1fr 1fr}
             .rec-grid{grid-template-columns:1fr 1fr}
@@ -178,29 +221,35 @@
 </head>
 <body>
 
-<div class="mockup-banner">
-    <i class="fas fa-triangle-exclamation"></i>&nbsp; Propuesta de sitio — mockup para revisión de la directiva, no es el sitio oficial del Colegio
-</div>
+<div class="mockup-banner"><i class="fas fa-triangle-exclamation"></i>&nbsp; Propuesta de sitio: mockup para revisión de la directiva, no es el sitio oficial del Colegio</div>
 
-<!-- ════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════ -->
 <nav id="navbar">
-    <a href="#hero" class="nav-logo">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-            <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="#d4a843" stroke-width="1.4"/>
-            <path d="M8,16 Q20,9 32,16" stroke="#d4a843" stroke-width=".7" fill="none" opacity=".5"/>
-            <path d="M6,24 Q20,18 34,24" stroke="#d4a843" stroke-width=".7" fill="none" opacity=".35"/>
-            <circle cx="20" cy="20" r="2.4" fill="#d4a843"/>
-        </svg>
-        <span class="logo-text">Colegio de <span>Geógrafos y Geógrafas</span> de Chile<small>Asociación Gremial · desde 1983</small></span>
+    <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo_completoV2.png" alt="Sello del Colegio de Geógrafas y Geógrafos de Chile A.G." width="36" height="36">
+        <span class="logo-text">Colegio de <span>Geógrafas y Geógrafos</span> de Chile<small>Asociación Gremial · desde 1983</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
-        <li><a href="#quienes">Quiénes somos</a></li>
-        <li><a href="#beneficios">Beneficios</a></li>
-        <li><a href="#campo">Campo laboral</a></li>
-        <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#contacto" class="nav-cta">Asociarme</a></li>
+        <li class="has-dropdown">
+            <a href="institucion.html">Institución <i class="fas fa-chevron-down" style="font-size:.6rem"></i></a>
+            <div class="mega-dropdown">
+                <a href="institucion.html#historia"><i class="fas fa-scroll"></i>Historia del Colegio</a>
+                <a href="institucion.html#autoridades"><i class="fas fa-users-rectangle"></i>Autoridades</a>
+                <a href="institucion.html#comite"><i class="fas fa-people-group"></i>Comité</a>
+                <a href="institucion.html#premio-nacional"><i class="fas fa-trophy"></i>Premio Nacional de Geografía</a>
+                <a href="institucion.html#premios"><i class="fas fa-award"></i>Premios y Distinciones</a>
+                <a href="registro.html"><i class="fas fa-id-card"></i>Consulta de Colegiados</a>
+                <a href="institucion.html#tribunal-etico"><i class="fas fa-scale-balanced"></i>Tribunal Ético Nacional</a>
+                <a href="institucion.html#documentos"><i class="fas fa-file-lines"></i>Documentos</a>
+                <a href="institucion.html#medios"><i class="fas fa-newspaper"></i>Medios</a>
+            </div>
+        </li>
+        <li><a href="regiones.html">Capítulos Regionales</a></li>
+        <li><a href="index.html#quienes">Quiénes somos</a></li>
+        <li><a href="index.html#campo">Campo laboral</a></li>
+        <li><a href="estudios.html">Estudios</a></li>
+        <li><a href="index.html#beneficios">Beneficios</a></li>
+        <li><a href="publicidad.html">Publicidad</a></li>
+        <li><a href="unete.html" class="nav-cta">Asociarme</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
 </nav>
@@ -220,9 +269,8 @@
             La voz gremial de la <span class="gold">geografía profesional</span> en Chile
         </h1>
         <p class="hero-sub">
-            Desde 1983, el Colegio de Geógrafos y Geógrafas de Chile A.G. representa, agrupa y fortalece
-            a la comunidad geográfica nacional — ante instituciones públicas, privadas y la
-            ciudadanía.
+            Desde 1983, el Colegio de Geógrafas y Geógrafos de Chile A.G. representa, agrupa y fortalece
+            a la comunidad geográfica nacional, ante instituciones públicas, privadas y la ciudadanía.
         </p>
         <div class="hero-ctas">
             <a href="#afiliacion" class="btn-fill"><i class="fas fa-user-plus"></i>Cómo asociarme</a>
@@ -247,7 +295,7 @@
                 <div class="stag">Quiénes somos</div>
                 <h2 class="stitle">Una institución <em>con historia</em>, al servicio del gremio</h2>
                 <p class="sdesc">
-                    El Colegio de Geógrafos y Geógrafas de Chile A.G. se constituyó legalmente el 27 de diciembre
+                    El Colegio de Geógrafas y Geógrafos de Chile A.G. se constituyó legalmente el 27 de diciembre
                     de 1983 (publicado en el Diario Oficial el 30 de diciembre de ese año). Como
                     asociación gremial, nuestro rol es facilitar la comunicación permanente con la
                     comunidad geográfica nacional e internacional, y representar los intereses
@@ -271,7 +319,7 @@
             <div class="reveal d2">
                 <div class="quote-card">
                     <p>Facilitar la comunicación permanente con la comunidad geográfica nacional e internacional, fortaleciendo el rol del geógrafo y la geógrafa en el desarrollo del país.</p>
-                    <span>— Misión del Colegio de Geógrafos y Geógrafas de Chile A.G.</span>
+                    <span>Misión del Colegio de Geógrafas y Geógrafos de Chile A.G.</span>
                 </div>
             </div>
         </div>
@@ -350,30 +398,26 @@
     <div class="container">
         <div class="reveal" style="margin-bottom:2.6rem">
             <div class="stag">Transparencia gremial</div>
-            <h2 class="stitle">Recursos<br><em>institucionales</em></h2>
-            <p class="sdesc" style="max-width:600px">Documentos que hoy están disponibles en el sitio actual del Colegio y que en esta propuesta quedarían organizados en un solo lugar, con contenido a actualizar por la directiva.</p>
+            <h2 class="stitle">Conoce el Colegio<br><em>en profundidad</em></h2>
+            <p class="sdesc" style="max-width:600px">Historia, autoridades, comisiones técnicas, documentos y más, organizados en la sección Institución.</p>
         </div>
         <div class="rec-grid">
-            <div class="rec-card reveal d1">
-                <div class="rec-ico"><i class="fas fa-file-contract"></i></div>
-                <h4>Estatutos</h4>
-                <span class="rec-pend">Contenido a cargo de la directiva</span>
-            </div>
-            <div class="rec-card reveal d2">
+            <a href="institucion.html#historia" class="rec-card reveal d1" style="text-decoration:none;color:inherit">
+                <div class="rec-ico"><i class="fas fa-scroll"></i></div>
+                <h4>Historia del Colegio</h4>
+            </a>
+            <a href="institucion.html#autoridades" class="rec-card reveal d2" style="text-decoration:none;color:inherit">
                 <div class="rec-ico"><i class="fas fa-users-rectangle"></i></div>
-                <h4>Directiva</h4>
-                <span class="rec-pend">Contenido a cargo de la directiva</span>
-            </div>
-            <div class="rec-card reveal d3">
-                <div class="rec-ico"><i class="fas fa-clipboard-list"></i></div>
-                <h4>Actas de reuniones</h4>
-                <span class="rec-pend">Contenido a cargo de la directiva</span>
-            </div>
-            <div class="rec-card reveal d4">
-                <div class="rec-ico"><i class="fas fa-newspaper"></i></div>
-                <h4>Actualidad y noticias</h4>
-                <span class="rec-pend">Contenido a cargo de la directiva</span>
-            </div>
+                <h4>Autoridades</h4>
+            </a>
+            <a href="institucion.html#documentos" class="rec-card reveal d3" style="text-decoration:none;color:inherit">
+                <div class="rec-ico"><i class="fas fa-file-contract"></i></div>
+                <h4>Documentos</h4>
+            </a>
+            <a href="estudios.html" class="rec-card reveal d4" style="text-decoration:none;color:inherit">
+                <div class="rec-ico"><i class="fas fa-graduation-cap"></i></div>
+                <h4>Estudios</h4>
+            </a>
         </div>
     </div>
 </section>
@@ -394,11 +438,11 @@
                     </div>
                     <div class="af-step">
                         <div class="af-num">2</div>
-                        <p><strong>Solicitud de afiliación</strong> a través del formulario del Colegio, con la documentación que la directiva solicite.</p>
+                        <p><strong>Cuota de incorporación de $20.000 CLP</strong>, pagada a través del formulario de afiliación del Colegio.</p>
                     </div>
                     <div class="af-step">
                         <div class="af-num">3</div>
-                        <p><strong>Aprobación e incorporación</strong> como socio o socia, con acceso a todos los beneficios gremiales.</p>
+                        <p><strong>Aprobación e incorporación</strong> como socio o socia: la directiva revisa tu título y te asigna tu número de colegiado único.</p>
                     </div>
                 </div>
             </div>
@@ -406,7 +450,7 @@
                 <i class="fas fa-id-card"></i>
                 <h3>¿Eres geógrafo o geógrafa titulado/a?</h3>
                 <p>Súmate a la comunidad que representa a la profesión en todo Chile.</p>
-                <a href="#contacto" class="btn-fill" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i>Solicitar información</a>
+                <a href="unete.html" class="btn-fill" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i>Únete al Colegio</a>
             </div>
         </div>
     </div>
@@ -421,20 +465,20 @@
             <div class="reveal">
                 <div class="stag">Contacto</div>
                 <h2 class="stitle">Hablemos</h2>
-                <p class="sdesc">Estos son los canales de referencia identificados en la presencia actual del Colegio — a confirmar y completar por la directiva antes de publicar.</p>
+                <p class="sdesc">Estos son los canales oficiales vigentes del Colegio, según su documentación interna más reciente (junio de 2026).</p>
                 <div class="c-info">
                     <div class="c-item">
-                        <div class="c-ico"><i class="fab fa-x-twitter"></i></div>
+                        <div class="c-ico"><i class="fas fa-envelope"></i></div>
                         <div class="c-txt">
-                            <p>Red social de referencia</p>
-                            <p>@GeografosChile</p>
+                            <p>Correo oficial</p>
+                            <p><a href="mailto:agcolegiodegeografosygeografas@gmail.com" style="color:inherit">agcolegiodegeografosygeografas@gmail.com</a></p>
                         </div>
                     </div>
                     <div class="c-item">
                         <div class="c-ico"><i class="fas fa-globe"></i></div>
                         <div class="c-txt">
                             <p>Sitio actual (a migrar)</p>
-                            <p><a href="https://geografoschile.weebly.com/" target="_blank" rel="noopener" style="color:inherit">geografoschile.weebly.com</a></p>
+                            <p><a href="https://colegiodegeografasygeografosdechileag.weebly.com/" target="_blank" rel="noopener" style="color:inherit">colegiodegeografasygeografosdechileag.weebly.com</a></p>
                         </div>
                     </div>
                 </div>
@@ -442,23 +486,20 @@
             <div class="reveal d2">
                 <div class="note-box">
                     <strong>Nota para la directiva:</strong> esta es una propuesta de diseño y estructura,
-                    no el sitio oficial. Antes de publicar, falta reemplazar los datos de contacto reales,
-                    cargar los estatutos, la directiva vigente y las actas, y decidir el dominio definitivo
-                    (por ejemplo, <em>colegiodegeografos.cl</em>). El contenido de "Recursos institucionales"
-                    quedó marcado explícitamente como pendiente para evitar publicar información no verificada.
+                    no el sitio oficial. Ya se incorporó información real de gobernanza, comisiones técnicas
+                    y documentos (ver sección <a href="institucion.html" style="color:var(--gold)">Institución</a>).
+                    Falta cargar los estatutos completos, confirmar la directiva vigente en cada renovación,
+                    y decidir el dominio definitivo (por ejemplo, <em>geografos.cl</em>).
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════ -->
 <footer>
     <div class="footer-top">
         <div class="f-brand">
-            <p>Colegio de <span>Geógrafos y Geógrafas</span> de Chile A.G.</p>
+            <p>Colegio de <span>Geógrafas y Geógrafos</span> de Chile A.G.</p>
             <p class="f-desc">Asociación Gremial N° 1153 · Miembro fundador de la Federación de Colegios Profesionales de Chile. Propuesta de sitio institucional.</p>
         </div>
         <div class="f-links">
@@ -474,7 +515,8 @@
             <div class="f-col">
                 <h4>Gremio</h4>
                 <ul>
-                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="institucion.html">Institución</a></li>
+                    <li><a href="estudios.html">Estudios</a></li>
                     <li><a href="#afiliacion">Afiliación</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
@@ -482,7 +524,7 @@
         </div>
     </div>
     <div class="footer-bot">
-        <span>Propuesta de diseño — no reemplaza el sitio oficial vigente</span>
+        <span>Propuesta de diseño, no reemplaza el sitio oficial vigente</span>
         <span class="footer-legal">
             <a href="acerca-de.html">Acerca de</a> · <a href="privacidad.html">Política de Privacidad</a>
         </span>
@@ -490,19 +532,19 @@
 </footer>
 
 <script>
-/* ── NAVBAR SCROLL ── */
-const nav = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-});
-
-/* ── MOBILE MENU ── */
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 navToggle.addEventListener('click', () => {
     const open = navLinks.style.display === 'flex';
     navLinks.style.display = open ? 'none' : 'flex';
     navLinks.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,20,32,.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)';
+});
+</script>
+<script>
+/* ── NAVBAR SCROLL ── */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 /* ── REVEAL ON SCROLL ── */

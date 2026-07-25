@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Registro Nacional de Geógrafas y Geógrafos colegiados de Chile: verifica una colegiatura por su número único.">
+    <title>Registro Nacional | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/img/logo_completoV2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#0a1420;--bg2:#0d1c2e;--bg3:#122438;
+            --gold:#d4a843;--gold-dim:rgba(212,168,67,.12);--gold-glow:rgba(212,168,67,.35);
+            --teal:#2dd4bf;--teal-dim:rgba(45,212,191,.12);
+            --text:#eef2f7;--muted:#8ba0b8;
+            --border:rgba(212,168,67,.15);--r:12px
+        }
+        html{scroll-behavior:smooth}
+        body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+        body::before{
+            content:'';
+            position:fixed;
+            inset:0;
+            margin:auto;
+            width:min(85vmin,820px);
+            height:min(85vmin,820px);
+            background:url('assets/img/logo_completoV2.png') center/contain no-repeat;
+            opacity:.035;
+            pointer-events:none;
+            z-index:-1;
+        }
+        a{color:inherit}
+
+        .mockup-banner{background:var(--gold);color:#1a1206;text-align:center;font-size:.8rem;font-weight:600;padding:.55rem 1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+        nav{position:sticky;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+        .logo-text{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:700;color:var(--text);line-height:1.2}
+        .logo-text small{display:block;font-size:.62rem;font-weight:400;color:var(--muted);letter-spacing:.03em}
+        .logo-text span{color:var(--gold)}
+        .nav-links{display:flex;gap:1.3rem;list-style:none;align-items:center}
+        .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .3s;position:relative;white-space:nowrap}
+        .nav-links a:hover{color:var(--gold)}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),#a9781f) !important;color:#1a1206 !important;padding:.5rem 1.1rem;border-radius:7px;font-weight:700 !important}
+        .nav-cta:hover{box-shadow:0 4px 22px var(--gold-glow);transform:translateY(-1px)}
+        .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+        .back{font-size:.85rem;color:var(--muted);text-decoration:none}
+        .back:hover{color:var(--gold)}
+        .has-dropdown{position:relative}
+        .mega-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.9rem;margin-top:1rem;box-shadow:0 20px 60px rgba(0,0,0,.45);min-width:520px;grid-template-columns:1fr 1fr;gap:.2rem;z-index:50}
+        .has-dropdown:hover .mega-dropdown,.has-dropdown:focus-within .mega-dropdown{display:grid}
+        .mega-dropdown a{display:flex;align-items:center;gap:.65rem;padding:.65rem .8rem;border-radius:8px;font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+        .mega-dropdown a:hover{background:var(--gold-dim);color:var(--gold)}
+        .mega-dropdown a i{color:var(--gold);font-size:.78rem;width:16px;text-align:center;flex-shrink:0}
+        @media(max-width:1180px){
+            .nav-links{display:none}.nav-toggle{display:block}
+            .mega-dropdown{display:block !important;position:static;transform:none;background:none;border:none;box-shadow:none;padding:.2rem 0 .3rem 1.1rem;margin-top:.3rem;grid-template-columns:1fr}
+            .mega-dropdown a{padding:.5rem 0}
+        }
+
+        .page-header{padding:4rem 2.5rem 1rem;max-width:1100px;margin:0 auto}
+        .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:1.2rem}
+        .breadcrumb a{color:var(--muted);text-decoration:none}
+        .breadcrumb a:hover{color:var(--gold)}
+        .page-header h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem}
+        .page-header h1 em{font-style:normal;color:var(--gold)}
+        .page-header p{color:var(--muted);max-width:660px;font-size:1rem}
+        @media(max-width:600px){.page-header{padding:3rem 1.5rem 1rem}}
+
+        .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7;margin:1.6rem 0}
+        .note-box strong{color:var(--gold)}
+
+        .inst-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
+        .inst-tag::before{content:'';width:22px;height:1px;background:var(--gold)}
+    </style>
+
+    <style>
+        .page-header{text-align:center;max-width:900px}
+        .page-header p{margin:0 auto}
+
+        main{max-width:700px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .search-box{display:flex;gap:.7rem;margin:2rem 0}
+        .search-box input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;color:var(--text);font-size:.9rem;font-family:'JetBrains Mono',monospace}
+        .search-box input::placeholder{color:#5a6b80;font-family:'Inter',sans-serif}
+        .search-box button{background:var(--gold);border:none;color:#1a1206;border-radius:8px;padding:.9rem 1.5rem;font-weight:700;font-size:.85rem;cursor:pointer}
+        .search-box button:hover{background:#e0bc63}
+
+        .result{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;display:none;gap:1rem;align-items:flex-start}
+        .result.show{display:flex}
+        .result.found{border-color:rgba(45,212,191,.4)}
+        .result.notfound{border-color:rgba(217,83,79,.4)}
+        .result-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+        .result.found .result-ico{background:var(--teal-dim);color:var(--teal)}
+        .result.notfound .result-ico{background:rgba(217,83,79,.12);color:#d9534f}
+        .result-txt strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.3rem}
+        .result-txt span{display:block;font-size:.85rem;color:var(--muted)}
+        .result-txt .id-tag{font-family:'JetBrains Mono',monospace;color:var(--gold);margin-top:.4rem;display:inline-block}
+
+        .demo-list{margin-top:2.6rem}
+        .demo-list h3{font-family:'Space Grotesk',sans-serif;font-size:.9rem;margin-bottom:.8rem;color:var(--muted)}
+        .demo-chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:.4rem .9rem;margin:.2rem .3rem .2rem 0;cursor:pointer;color:var(--gold)}
+        .demo-chip:hover{border-color:var(--gold)}
+
+        @media(max-width:600px){main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+<div class="mockup-banner"><i class="fas fa-triangle-exclamation"></i>&nbsp; Propuesta de sitio: mockup para revisión de la directiva, no es el sitio oficial del Colegio</div>
+
+<nav id="navbar">
+    <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo_completoV2.png" alt="Sello del Colegio de Geógrafas y Geógrafos de Chile A.G." width="36" height="36">
+        <span class="logo-text">Colegio de <span>Geógrafas y Geógrafos</span> de Chile<small>Asociación Gremial · desde 1983</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li class="has-dropdown">
+            <a href="institucion.html">Institución <i class="fas fa-chevron-down" style="font-size:.6rem"></i></a>
+            <div class="mega-dropdown">
+                <a href="institucion.html#historia"><i class="fas fa-scroll"></i>Historia del Colegio</a>
+                <a href="institucion.html#autoridades"><i class="fas fa-users-rectangle"></i>Autoridades</a>
+                <a href="institucion.html#comite"><i class="fas fa-people-group"></i>Comité</a>
+                <a href="institucion.html#premio-nacional"><i class="fas fa-trophy"></i>Premio Nacional de Geografía</a>
+                <a href="institucion.html#premios"><i class="fas fa-award"></i>Premios y Distinciones</a>
+                <a href="registro.html"><i class="fas fa-id-card"></i>Consulta de Colegiados</a>
+                <a href="institucion.html#tribunal-etico"><i class="fas fa-scale-balanced"></i>Tribunal Ético Nacional</a>
+                <a href="institucion.html#documentos"><i class="fas fa-file-lines"></i>Documentos</a>
+                <a href="institucion.html#medios"><i class="fas fa-newspaper"></i>Medios</a>
+            </div>
+        </li>
+        <li><a href="regiones.html">Capítulos Regionales</a></li>
+        <li><a href="index.html#quienes">Quiénes somos</a></li>
+        <li><a href="index.html#campo">Campo laboral</a></li>
+        <li><a href="estudios.html">Estudios</a></li>
+        <li><a href="index.html#beneficios">Beneficios</a></li>
+        <li><a href="publicidad.html">Publicidad</a></li>
+        <li><a href="unete.html" class="nav-cta">Asociarme</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+</nav>
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Registro Nacional</div>
+    <h1>Registro Nacional de <em>Colegiados</em></h1>
+    <p>Verifica una colegiatura por su número único de registro (no por RUT), para proteger los datos personales de cada socio y socia.</p>
+</div>
+
+<main>
+    <div class="search-box">
+        <input type="text" id="buscarId" placeholder="Ej: CGG-2026-0001" autocomplete="off">
+        <button id="buscarBtn"><i class="fas fa-magnifying-glass"></i> Buscar</button>
+    </div>
+
+    <div class="result" id="resultado"></div>
+
+    <div class="demo-list">
+        <h3>Prueba con estos IDs de ejemplo:</h3>
+        <span class="demo-chip" data-id="CGG-2026-0001">CGG-2026-0001</span>
+        <span class="demo-chip" data-id="CGG-2026-0002">CGG-2026-0002</span>
+        <span class="demo-chip" data-id="CGG-1998-0143">CGG-1998-0143</span>
+    </div>
+
+    <div class="note-box">
+        <strong>Esto es una demo:</strong> los tres registros de ejemplo son ficticios, para mostrar cómo
+        funcionaría la búsqueda. El Registro Nacional real se poblaría con cada persona que complete su
+        incorporación en <a href="unete.html" style="color:var(--gold)">Únete al Colegio</a>, una vez que la
+        directiva revise su título profesional y le asigne su número único. No hay datos reales de
+        colegiados en esta demo.
+    </div>
+</main>
+
+<footer style="background:#060c15;border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;color:var(--muted);font-size:.8rem">
+    <a href="index.html" style="color:var(--muted);text-decoration:none">Inicio</a> · <a href="acerca-de.html" style="color:var(--muted);text-decoration:none">Acerca de</a> · <a href="privacidad.html" style="color:var(--muted);text-decoration:none">Política de Privacidad</a>
+    <div style="margin-top:.6rem">Propuesta de diseño, no reemplaza el sitio oficial vigente</div>
+</footer>
+
+<script>
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,20,32,.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)';
+});
+</script>
+<script>
+// Datos de EJEMPLO únicamente: no son colegiados reales.
+const REGISTRO_DEMO = {
+    'CGG-2026-0001': { nombre: 'Ejemplo Socio 1', estado: 'Activo', capitulo: 'Metropolitana de Santiago', desde: 2026 },
+    'CGG-2026-0002': { nombre: 'Ejemplo Socia 2', estado: 'Activo', capitulo: 'Valparaíso', desde: 2026 },
+    'CGG-1998-0143': { nombre: 'Ejemplo Socio 3', estado: 'Activo', capitulo: 'Atacama', desde: 1998 },
+};
+
+const input = document.getElementById('buscarId');
+const resultado = document.getElementById('resultado');
+
+function buscar() {
+    const id = input.value.trim().toUpperCase();
+    if (!id) return;
+    const registro = REGISTRO_DEMO[id];
+
+    resultado.classList.add('show');
+    if (registro) {
+        resultado.className = 'result show found';
+        resultado.innerHTML = `
+            <div class="result-ico"><i class="fas fa-circle-check"></i></div>
+            <div class="result-txt">
+                <strong>${registro.nombre}</strong>
+                <span>${registro.estado} · Capítulo ${registro.capitulo} · Colegiado/a desde ${registro.desde}</span>
+                <span class="id-tag">${id}</span>
+            </div>
+        `;
+    } else {
+        resultado.className = 'result show notfound';
+        resultado.innerHTML = `
+            <div class="result-ico"><i class="fas fa-circle-xmark"></i></div>
+            <div class="result-txt">
+                <strong>No se encontró ese número de colegiado</strong>
+                <span>Revisa que el ID esté bien escrito, o consulta directamente al correo oficial del Colegio.</span>
+            </div>
+        `;
+    }
+}
+
+document.getElementById('buscarBtn').addEventListener('click', buscar);
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') buscar(); });
+document.querySelectorAll('.demo-chip').forEach((chip) => {
+    chip.addEventListener('click', () => { input.value = chip.dataset.id; buscar(); });
+});
+</script>
+
+</body>
+</html>

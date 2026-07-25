@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Capítulos Regionales del Colegio de Geógrafas y Geógrafos de Chile A.G.: presencia gremial en las 16 regiones del país.">
+    <title>Capítulos Regionales | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:1200px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .reg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+        .reg-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;position:relative;display:flex;flex-direction:column;gap:.6rem}
+        .reg-card.activo{border-color:rgba(212,168,67,.4)}
+        .reg-status{position:absolute;top:1rem;right:1rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:20px}
+        .reg-status.activo{background:var(--teal-dim);color:var(--teal)}
+        .reg-status.pendiente{background:rgba(255,255,255,.05);color:var(--muted)}
+        .reg-status.sede{background:var(--gold-dim);color:var(--gold)}
+        .reg-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;padding-right:5.5rem}
+        .reg-sub{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--gold)}
+        .reg-card.pendiente .reg-sub{color:var(--muted)}
+        .reg-desc{font-size:.78rem;color:var(--muted);line-height:1.6}
+
+        @media(max-width:1100px){.reg-grid{grid-template-columns:repeat(3,1fr)}}
+        @media(max-width:760px){.reg-grid{grid-template-columns:repeat(2,1fr)}main{padding:1.5rem}}
+        @media(max-width:480px){.reg-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Capítulos Regionales</div>
+    <h1>El Colegio, <em>a nivel nacional</em></h1>
+    <p>Un capítulo regional autónomo por región, cada uno con su propio subdominio dentro de <strong>geografos.cl</strong>, por ejemplo <span style="color:var(--gold);font-family:'JetBrains Mono',monospace">arica.geografos.cl</span>. Cada capítulo activo publicaría ahí su propio directorio de colegiados y colegiadas de la región.</p>
+</div>
+
+<main>
+    <div class="note-box">
+        <strong>Estado real hoy:</strong> solo dos capítulos están activos y confirmados:
+        Valparaíso y Atacama. El resto de las regiones se muestra como estructura propuesta,
+        lista para activarse a medida que se organicen geógrafas y geógrafos locales. No se
+        inventó ningún nombre de colegiado ni directorio regional: esa información solo se
+        publicará cuando cada capítulo exista de verdad.
+    </div>
+
+    <div class="reg-grid">
+        <div class="reg-card sede">
+            <span class="reg-status sede">Sede nacional</span>
+            <div class="reg-name">Metropolitana de Santiago</div>
+            <div class="reg-sub">geografos.cl</div>
+            <p class="reg-desc">Sede del Directorio Nacional del Colegio.</p>
+        </div>
+        <div class="reg-card activo">
+            <span class="reg-status activo">Activo</span>
+            <div class="reg-name">Valparaíso</div>
+            <div class="reg-sub">valparaiso.geografos.cl</div>
+            <p class="reg-desc">Colegio de Geógrafas y Geógrafos de la Región de Valparaíso A.G.</p>
+        </div>
+        <div class="reg-card activo">
+            <span class="reg-status activo">Activo</span>
+            <div class="reg-name">Atacama</div>
+            <div class="reg-sub">atacama.geografos.cl</div>
+            <p class="reg-desc">Capítulo Regional de Atacama.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Arica y Parinacota</div>
+            <div class="reg-sub">arica.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Tarapacá</div>
+            <div class="reg-sub">tarapaca.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Antofagasta</div>
+            <div class="reg-sub">antofagasta.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Coquimbo</div>
+            <div class="reg-sub">coquimbo.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">O'Higgins</div>
+            <div class="reg-sub">ohiggins.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Maule</div>
+            <div class="reg-sub">maule.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Ñuble</div>
+            <div class="reg-sub">nuble.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Biobío</div>
+            <div class="reg-sub">biobio.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">La Araucanía</div>
+            <div class="reg-sub">araucania.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Los Ríos</div>
+            <div class="reg-sub">losrios.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Los Lagos</div>
+            <div class="reg-sub">loslagos.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Aysén</div>
+            <div class="reg-sub">aysen.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+        <div class="reg-card pendiente">
+            <span class="reg-status pendiente">Próximamente</span>
+            <div class="reg-name">Magallanes y Antártica Chilena</div>
+            <div class="reg-sub">magallanes.geografos.cl</div>
+            <p class="reg-desc">Aún sin capítulo regional organizado.</p>
+        </div>
+    </div>
+
+    <div class="note-box" style="margin-top:2.4rem">
+        <strong>¿Quieres organizar el capítulo de tu región?</strong> Escribe al correo oficial
+        (<a href="mailto:agcolegiodegeografosygeografas@gmail.com" style="color:var(--gold)">agcolegiodegeografosygeografas@gmail.com</a>)
+        para coordinar con el Directorio Nacional los pasos para activarlo.
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>

@@ -1,38 +1,177 @@
-# Colegio de Geógrafos y Geógrafas de Chile — Propuesta de sitio
+# Colegio de Geógrafas y Geógrafos de Chile: Propuesta de sitio
 
 **Esto es un mockup**, no el sitio oficial del Colegio. El sitio actual sigue siendo
-[geografoschile.weebly.com](https://geografoschile.weebly.com/). Esta es una propuesta de
-diseño para modernizar esa presencia web, pensada para mostrarle a la directiva — no reemplaza
-nada todavía.
+[colegiodegeografasygeografosdechileag.weebly.com](https://colegiodegeografasygeografosdechileag.weebly.com/).
+Esta es una propuesta de diseño para modernizar esa presencia web, pensada para mostrarle a
+la directiva, no reemplaza nada todavía.
 
-## Qué incluye
+## Cómo está armado el sitio
 
-- `index.html` — landing de una sola página: quiénes somos, beneficios de asociarse, campo
-  laboral del geógrafo, recursos institucionales, cómo afiliarse y contacto.
-- `acerca-de.html` — historia y misión del Colegio con más detalle.
-- `privacidad.html` — política de privacidad **de referencia** (el sitio todavía no tiene
-  formulario de afiliación ni backend real; describe qué aplicaría cuando lo tenga).
+Las páginas `.html` de la raíz (`index.html`, `institucion.html`, etc.) son el sitio que se
+publica, pero **no se editan directamente**: se generan con [Mustache](https://mustache.github.io/)
+a partir de plantillas en `templates/`, para no repetir el nav y el footer copiados y pegados
+en cada página.
 
-Sitio 100% estático (HTML + CSS inline, sin build, sin dependencias de Node) — pensado para
-alojarse en GitHub Pages sin configuración adicional.
+```
+templates/
+  partials/
+    head-shared.mustache   ← fuentes, variables CSS, estilos de nav/mega-menú/banner
+    nav.mustache            ← la barra de navegación completa (igual en todas las páginas)
+    mockup-banner.mustache  ← el aviso amarillo de "esto es una propuesta"
+    footer-simple.mustache  ← footer de una línea (todas las páginas menos el home)
+    footer-home.mustache    ← footer de 3 columnas (solo index.html)
+    nav-script.mustache     ← script del botón hamburguesa
+  pages/
+    index.mustache, institucion.mustache, regiones.mustache, publicidad.mustache,
+    estudios.mustache, unete.mustache, registro.mustache, gracias.mustache,
+    acerca-de.mustache, privacidad.mustache
+build.js   ← arma los .html finales
+```
+
+**Flujo de trabajo:** para cambiar el menú, el footer, o cualquier cosa compartida, se edita
+el partial correspondiente una sola vez en `templates/partials/`. Para cambiar el contenido de
+una página, se edita su archivo en `templates/pages/`. Después:
+
+```bash
+npm install     # solo la primera vez
+npm run build   # regenera todos los .html en la raíz
+```
+
+Y se commitean tanto las plantillas como los `.html` generados: GitHub Pages sirve los
+`.html`, no entiende Mustache, así que el resultado del build tiene que quedar en el repo.
+
+## Qué incluye cada página
+
+- `index.html`: landing de una sola página (quiénes somos, beneficios, campo laboral,
+  afiliación, contacto).
+- `institucion.html`: historia, autoridades (Directorio), comisiones técnicas, Premio
+  Nacional de Geografía, Premios y Distinciones, Consulta de Colegiados, Tribunal Ético
+  Nacional, Documentos y Medios.
+- `regiones.html`: mapa nacional de Capítulos Regionales, uno por región, con el esquema de
+  subdominio propuesto (`arica.geografos.cl`, `atacama.geografos.cl`, etc.). Solo Valparaíso y
+  Atacama están marcados como activos hoy; el resto queda como estructura a activar.
+- `publicidad.html`: espacio de auspicio para consultoras y empresas del rubro geoespacial,
+  como forma de financiamiento gremial. Sin precios ni medio de pago definidos todavía.
+- `estudios.html`: oferta de pregrado (lista referencial de universidades), postgrado y
+  diplomados (ambos marcados como contenido pendiente, sin datos verificados que publicar).
+- `unete.html`: formulario de afiliación y pago de la cuota de incorporación ($20.000 CLP)
+  vía MercadoPago. Con nombre, RUT, universidad y grado académico arma, al instante y en el
+  navegador, una vista previa de credencial digital con código QR (ver más abajo).
+- `registro.html`: Registro Nacional, busca una colegiatura por su número único (no por RUT).
+  Hoy funciona con 3 registros de ejemplo, claramente marcados como ficticios.
+- `gracias.html`: página de retorno tras el pago de la cuota de incorporación.
+- `acerca-de.html`: la idea general detrás del Colegio.
+- `privacidad.html`: política de privacidad de referencia.
+- `api/crear-preferencia.js`: función serverless (Vercel) que crea la preferencia de pago en
+  MercadoPago para la cuota de incorporación. El Access Token nunca se expone al navegador.
+
+Sitio estático (HTML + CSS inline + JS vanilla), más un paso de build con Mustache y una
+función serverless para el pago (mismo patrón de pago que `mercadoeficiente` y `new-essency`).
+
+## Número de colegiado (no es el RUT)
+
+Cada persona que se incorpora recibe un identificador único con formato `CGG-AAAA-####`
+(año de incorporación más un correlativo), generado al aprobarse su ingreso, nunca su RUT.
+Ese número es lo que después se puede verificar públicamente en `registro.html`, sin exponer
+datos personales de nadie.
+
+**Importante:** no existe todavía una base de datos real de colegiados ni un proceso
+automático que genere y guarde ese número. Hoy el flujo es:
+
+1. La persona completa el formulario y paga la cuota en `unete.html` (esto sí es un pago real
+   de MercadoPago, una vez que la directiva configure su token, ver abajo).
+2. La directiva revisa manualmente el título profesional (esto no se puede automatizar del
+   todo, alguien tiene que verificar el título).
+3. La directiva asigna el número de colegiado y lo comunica por correo.
+4. Recién ahí esa persona podría cargarse al Registro Nacional real, que hoy no existe como
+   base de datos, solo como maqueta con 3 ejemplos ficticios en `registro.html`.
+
+Construir el registro real (base de datos y alta automática) es el siguiente paso técnico,
+pendiente de que la directiva confirme que este flujo de afiliación y cuota le sirve así.
+
+## Credencial digital con QR (vista previa)
+
+En `unete.html`, mientras se completa el formulario (nombre, RUT, universidad, grado académico
+o título), se arma en vivo una tarjeta tipo credencial con un código QR, usando la librería
+[`qrcode`](https://github.com/soldair/node-qrcode) (vía CDN, MIT). Todo pasa en el navegador de
+quien la completa:
+
+- El RUT y el resto de los datos **no se envían a ningún servidor ni se guardan en ningún
+  lado**: solo se usan para pintar la tarjeta en pantalla. Al pagar la cuota, a la API de
+  MercadoPago solo viaja el nombre y el correo (ver `api/crear-preferencia.js`), nunca el RUT.
+- El QR contiene los mismos datos visibles en la tarjeta (nombre, RUT, universidad, grado,
+  estado "pendiente de validación"), no un link a un verificador en línea, porque ese
+  verificador todavía no existe (depende del Registro Nacional real, ver arriba).
+- El número de colegiado se muestra como "Pendiente de validación": esta vista previa no
+  inventa un número, porque ese número lo asigna la directiva manualmente después de revisar
+  el título (mismo flujo de 4 pasos de la sección anterior).
+
+Cuando exista el Registro Nacional real, el paso natural es que el QR pase a apuntar a una URL
+de verificación (`registro.html?id=CGG-AAAA-####`) en vez de repetir los datos en texto plano.
+
+## Publicidad de auspiciadores
+
+`publicidad.html` es la misma idea que la cuota de incorporación, pero para empresas: ofrece
+espacio (banner, ficha de directorio, mención en boletín) a cambio de un aporte. No tiene
+precio ni medio de pago definido, es una propuesta de estructura para que la directiva decida
+planes y tarifas antes de activarla.
 
 ## Contenido real vs. pendiente
 
-Los datos institucionales que sí están confirmados (año de fundación 1983, N° de Asociación
-Gremial 1153, ~1.500 geógrafos titulados, 261 colegiados, miembro fundador de la Federación de
-Colegios Profesionales de Chile, y la misión textual del Colegio) se tomaron del sitio actual.
+Los datos institucionales confirmados (fundación 1983, N° de Asociación Gremial 1153, misión,
+visión, principios, gobernanza, comisiones técnicas, Directorio vigente, correo oficial) se
+tomaron de dos documentos internos reales del Colegio compartidos para este trabajo:
+
+- *Política del Colegio de Geógrafas y Geógrafos de Chile al 2050* (aprobada en Asamblea
+  Ordinaria del 20 de junio de 2026).
+- *Primera Asamblea Ordinaria* (presentación de junio de 2026, con el Directorio vigente y el
+  correo oficial).
 
 Lo que falta y quedó marcado explícitamente como pendiente (no se inventó ningún dato):
 
-- **Estatutos, directiva vigente, actas de reuniones y noticias** — la sección "Recursos
-  institucionales" los deja como "contenido a cargo de la directiva".
-- **Datos de contacto oficiales** (correo, teléfono, dirección) — solo se referencia el
-  handle social `@GeografosChile` encontrado en el sitio actual.
-- **Dominio definitivo** — se sugiere algo como `colegiodegeografos.cl`, a decidir.
+- **Premio Nacional de Geografía**: no existe formalmente todavía.
+- **Reglamento de Premios y Distinciones**: en desarrollo, sin aprobar.
+- **Registro Nacional real**: hoy es una demo con 3 IDs ficticios, falta la base de datos.
+- **Composición actual del Tribunal Ético y texto del código de ética**: pendientes de
+  confirmación.
+- **Postgrado y diplomados de Geografía**: sin listar, no hay datos verificados que publicar.
+- **PDFs de la Política, los Boletines N°1 y N°2, y los Estatutos**: se listan por nombre en
+  Documentos, pero los archivos deben ser cargados por la directiva.
+- **Precios y medio de pago de Publicidad**: a definir por la directiva.
+- **Logo oficial**: el sitio hoy usa un ícono genérico (contorno más punto), no el sello real
+  del Colegio. Falta que la directiva pase el archivo del logo para reemplazarlo.
+- **Dominio definitivo**: `regiones.html` sugiere `geografos.cl` como raíz (para que los
+  subdominios regionales queden limpios); antes se había sugerido `colegiodegeografos.cl`. A
+  decidir por la directiva.
 
-## Ver el sitio
+No se publicaron los correos personales de los distintos grupos de trabajo que aparecían en la
+planificación interna del Colegio: solo se usa el correo institucional
+(`agcolegiodegeografosygeografas@gmail.com`).
 
-Abrir `index.html` directamente en el navegador, o servirlo con cualquier servidor estático:
+## Configuración del pago (cuota de incorporación)
+
+Copiar `.env.example` a `.env` y completar:
+
+```
+MP_ACCESS_TOKEN=  # Access Token de la cuenta MercadoPago OFICIAL del Colegio
+```
+
+Muy importante: este debe ser el Access Token de una cuenta de MercadoPago que la directiva
+controle, no una personal, porque va a recibir cobros reales de $20.000 CLP a nombre del
+Colegio. Mientras `MP_ACCESS_TOKEN` no esté configurado (ni en local ni en Vercel), el botón
+"Pagar cuota de incorporación" responde "Servidor no configurado" y no cobra nada.
+
+En Vercel: Project Settings → Environment Variables → agregar `MP_ACCESS_TOKEN`.
+
+## Ver el sitio localmente
+
+```bash
+node dev-server.js
+```
+
+Abre `http://localhost:3000`. El pago de la cuota funciona de verdad si `.env` tiene un
+`MP_ACCESS_TOKEN` válido; si no, falla de forma controlada. El resto del sitio (incluyendo el
+buscador demo de `registro.html`) funciona igual sirviéndolo con cualquier servidor estático:
 
 ```bash
 npx serve .

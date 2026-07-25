@@ -1,0 +1,19 @@
+{
+  "name": "colegio-geografos-chile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Propuesta de sitio para el Colegio de Geógrafas y Geógrafos de Chile A.G.",
+  "main": "dev-server.js",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node dev-server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dannlebeau/colegio-geografos.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "mustache": "^4.2.0"
+  }
+}

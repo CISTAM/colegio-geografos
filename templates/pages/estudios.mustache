@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Oferta académica de Geografía en Chile: pregrado, postgrado y diplomados, según el Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Estudios | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .est-tabs{display:flex;gap:.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
+        .est-tabs a{font-size:.82rem;color:var(--muted);text-decoration:none;padding:.55rem 1.1rem;border-radius:20px;border:1px solid var(--border);transition:all .25s}
+        .est-tabs a:hover{color:var(--gold);border-color:var(--gold)}
+
+        .est-section{margin-bottom:4rem;scroll-margin-top:100px}
+        .est-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin-bottom:1.1rem}
+        .est-section > p{color:var(--muted);margin-bottom:1.4rem;max-width:760px}
+
+        .uni-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+        .uni-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem}
+        .uni-card i{color:var(--gold);font-size:1.1rem;flex-shrink:0}
+        .uni-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.92rem;margin-bottom:.15rem}
+        .uni-card span{font-size:.78rem;color:var(--muted)}
+
+        @media(max-width:700px){.uni-grid{grid-template-columns:1fr}main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Estudios</div>
+    <h1>Estudiar <em>Geografía</em> en Chile</h1>
+    <p>Dónde formarse como geógrafa o geógrafo profesional: pregrado, postgrado y diplomados.</p>
+</div>
+
+<main>
+    <div class="est-tabs">
+        <a href="#pregrado">Pregrado</a>
+        <a href="#postgrado">Postgrado</a>
+        <a href="#diplomados">Diplomados</a>
+    </div>
+
+    <!-- PREGRADO -->
+    <section class="est-section" id="pregrado">
+        <div class="inst-tag">Formación de base</div>
+        <h2>Pregrado</h2>
+        <p>Universidades chilenas con programas de Geografía o Pedagogía en Historia y Geografía. Lista referencial y no exhaustiva.</p>
+        <div class="uni-grid">
+            <div class="uni-card"><i class="fas fa-graduation-cap"></i><div><strong>Universidad de Chile</strong><span>Geografía, Facultad de Arquitectura y Urbanismo</span></div></div>
+            <div class="uni-card"><i class="fas fa-graduation-cap"></i><div><strong>Pontificia Universidad Católica de Chile</strong><span>Geografía, Instituto de Geografía</span></div></div>
+            <div class="uni-card"><i class="fas fa-graduation-cap"></i><div><strong>Universidad de Concepción</strong><span>Geografía, Departamento de Geografía</span></div></div>
+            <div class="uni-card"><i class="fas fa-graduation-cap"></i><div><strong>Universidad de Playa Ancha</strong><span>Geografía / Pedagogía en Historia y Geografía</span></div></div>
+            <div class="uni-card"><i class="fas fa-graduation-cap"></i><div><strong>Universidad de Santiago de Chile</strong><span>Pedagogía en Historia y Geografía</span></div></div>
+        </div>
+        <div class="note-box">
+            <strong>A confirmar:</strong> esta lista no está verificada con cada universidad para el
+            año en curso (mallas, nombre exacto del programa y vigencia cambian con el tiempo). La
+            directiva puede corregirla y completarla con las escuelas de geografía del país.
+        </div>
+    </section>
+
+    <!-- POSTGRADO -->
+    <section class="est-section" id="postgrado">
+        <div class="inst-tag">Especialización</div>
+        <h2>Postgrado</h2>
+        <div class="note-box">
+            <strong>Contenido pendiente:</strong> no se listan programas de Magíster o Doctorado
+            todavía, para no publicar información desactualizada o incorrecta sobre mallas y
+            vigencia. La Política del Colegio al 2050 sí propone, como meta de mediano plazo, un
+            Congreso con las Escuelas de Geografía del país para consensuar estándares curriculares
+            (ver "Colaboración Curricular Universitaria" en <a href="institucion.html#historia" style="color:var(--gold)">Institución</a>).
+        </div>
+    </section>
+
+    <!-- DIPLOMADOS -->
+    <section class="est-section" id="diplomados">
+        <div class="inst-tag">Formación continua</div>
+        <h2>Diplomados</h2>
+        <div class="note-box">
+            <strong>Contenido pendiente:</strong> aún no hay un listado verificado de diplomados
+            afines (SIG, ordenamiento territorial, gestión de riesgo de desastres, etc.). Se
+            completará junto con la directiva y las comisiones técnicas del Colegio.
+        </div>
+    </section>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>
