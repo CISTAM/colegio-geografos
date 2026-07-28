@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Guía de sugerencias para el uso responsable de inteligencia artificial en el ejercicio profesional de la geografía, propuesta por el Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Guía de uso de IA | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .est-tabs{display:flex;gap:.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
+        .est-tabs a{font-size:.82rem;color:var(--muted);text-decoration:none;padding:.55rem 1.1rem;border-radius:20px;border:1px solid var(--border);transition:all .25s}
+        .est-tabs a:hover{color:var(--gold);border-color:var(--gold)}
+
+        .est-section{margin-bottom:4rem;scroll-margin-top:100px}
+        .est-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin-bottom:1.1rem}
+        .est-section > p{color:var(--muted);margin-bottom:1.4rem;max-width:760px}
+
+        .princ-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+        .princ-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 1.5rem}
+        .princ-card i{color:var(--gold);font-size:1rem;margin-bottom:.6rem;display:block}
+        .princ-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.92rem;margin-bottom:.4rem}
+        .princ-card span{font-size:.83rem;color:var(--muted)}
+
+        .uso-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.4rem}
+        .uso-item{display:flex;align-items:flex-start;gap:1rem;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem}
+        .uso-ico{width:34px;height:34px;border-radius:8px;background:var(--gold-dim);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem}
+        .uso-item.cuidado .uso-ico{background:rgba(227,91,91,.14);color:#e35b5b}
+        .uso-txt strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.9rem;margin-bottom:.2rem}
+        .uso-txt span{font-size:.83rem;color:var(--muted)}
+
+        @media(max-width:700px){.princ-grid{grid-template-columns:1fr}main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> mockup-banner}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / <a href="institucion.html#documentos">Documentos</a> / Guía de uso de IA</div>
+    <h1>Uso responsable de <em>inteligencia artificial</em> en el ejercicio profesional</h1>
+    <p>Sugerencias del Colegio para geógrafas y geógrafos que usan herramientas de inteligencia artificial en su trabajo: qué tan lejos conviene apoyarse en ellas, y dónde exigirse verificación y criterio propio.</p>
+</div>
+
+<main>
+    <div class="note-box">
+        <strong>Estado de este documento:</strong> es una propuesta de guía, no una norma aprobada
+        por Asamblea. Se publica como borrador de trabajo para que la directiva y el Tribunal Ético
+        Nacional la revisen, corrijan y —si corresponde— la formalicen como documento oficial del
+        Colegio, igual que el resto del contenido institucional de este sitio.
+    </div>
+
+    <div class="est-tabs">
+        <a href="#principios">Principios</a>
+        <a href="#usos">Usos recomendados</a>
+        <a href="#cuidado">Con especial cuidado</a>
+        <a href="#datos">Datos y confidencialidad</a>
+        <a href="#transparencia">Transparencia</a>
+        <a href="#responsabilidad">Responsabilidad profesional</a>
+    </div>
+
+    <!-- PRINCIPIOS -->
+    <section class="est-section" id="principios">
+        <div class="inst-tag">Marco general</div>
+        <h2>Principios</h2>
+        <p>La inteligencia artificial es una herramienta más de apoyo al trabajo geográfico, no un reemplazo del juicio profesional. Estos principios generales orientan el resto de la guía.</p>
+        <div class="princ-grid">
+            <div class="princ-card">
+                <i class="fas fa-user-check"></i>
+                <strong>El profesional responde por el resultado</strong>
+                <span>Usar IA en una etapa del trabajo no traspasa la responsabilidad profesional ni ética sobre el producto final: informe, mapa, análisis o recomendación.</span>
+            </div>
+            <div class="princ-card">
+                <i class="fas fa-magnifying-glass"></i>
+                <strong>Verificar antes de usar</strong>
+                <span>Ningún dato, cifra, coordenada, cita o referencia generada por IA se da por válida sin contrastarla con una fuente confiable.</span>
+            </div>
+            <div class="princ-card">
+                <i class="fas fa-lock"></i>
+                <strong>Cuidado con datos de terceros</strong>
+                <span>Datos de clientes, comunidades, instituciones o localizaciones sensibles no se ingresan a herramientas de IA pública sin autorización explícita.</span>
+            </div>
+            <div class="princ-card">
+                <i class="fas fa-scale-balanced"></i>
+                <strong>Coherencia con el Código de Ética</strong>
+                <span>El uso de IA se rige por los mismos principios éticos que cualquier otra herramienta de trabajo, bajo la supervisión del Tribunal Ético Nacional.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- USOS RECOMENDADOS -->
+    <section class="est-section" id="usos">
+        <div class="inst-tag">Apoyo al trabajo diario</div>
+        <h2>Usos donde la IA suele aportar</h2>
+        <p>Tareas donde el riesgo de un error es bajo, o donde el profesional puede verificar fácilmente el resultado antes de usarlo.</p>
+        <div class="uso-list">
+            <div class="uso-item">
+                <div class="uso-ico"><i class="fas fa-pen"></i></div>
+                <div class="uso-txt"><strong>Redacción y edición</strong><span>Mejorar la claridad de informes, cartas y comunicaciones, o adaptar un mismo contenido a distintos públicos.</span></div>
+            </div>
+            <div class="uso-item">
+                <div class="uso-ico"><i class="fas fa-book"></i></div>
+                <div class="uso-txt"><strong>Síntesis y primera exploración bibliográfica</strong><span>Resumir literatura extensa o explorar un tema nuevo, siempre revisando las fuentes originales antes de citarlas.</span></div>
+            </div>
+            <div class="uso-item">
+                <div class="uso-ico"><i class="fas fa-code"></i></div>
+                <div class="uso-txt"><strong>Apoyo en programación y análisis de datos</strong><span>Escribir o depurar scripts de análisis geoespacial (Python, R, SQL, herramientas SIG), revisando siempre la lógica y probando con datos conocidos.</span></div>
+            </div>
+            <div class="uso-item">
+                <div class="uso-ico"><i class="fas fa-language"></i></div>
+                <div class="uso-txt"><strong>Traducción</strong><span>Traducir literatura técnica o comunicarse con contrapartes internacionales, revisando la terminología especializada.</span></div>
+            </div>
+            <div class="uso-item">
+                <div class="uso-ico"><i class="fas fa-lightbulb"></i></div>
+                <div class="uso-txt"><strong>Generación de ideas y estructura</strong><span>Lluvia de ideas para metodologías, índices de un informe, o posibles enfoques de un problema territorial, como punto de partida a criterio del profesional.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CON ESPECIAL CUIDADO -->
+    <section class="est-section" id="cuidado">
+        <div class="inst-tag">Mayor riesgo</div>
+        <h2>Usos que requieren especial cuidado</h2>
+        <p>Situaciones donde un error de la IA es difícil de detectar a simple vista, o donde las consecuencias de un error son más graves.</p>
+        <div class="uso-list">
+            <div class="uso-item cuidado">
+                <div class="uso-ico"><i class="fas fa-map"></i></div>
+                <div class="uso-txt"><strong>Datos geográficos y estadísticos como fuente final</strong><span>Coordenadas, límites administrativos, cifras demográficas o ambientales generadas por IA pueden sonar precisas y estar equivocadas ("alucinaciones"). Se contrastan siempre contra fuentes oficiales (INE, IDE Chile, SII, ministerios sectoriales).</span></div>
+            </div>
+            <div class="uso-item cuidado">
+                <div class="uso-ico"><i class="fas fa-gavel"></i></div>
+                <div class="uso-txt"><strong>Informes con valor legal o pericial</strong><span>Estudios de impacto territorial, informes periciales o documentos que respaldan decisiones administrativas o judiciales requieren verificación humana exhaustiva, no solo revisión superficial del texto.</span></div>
+            </div>
+            <div class="uso-item cuidado">
+                <div class="uso-ico"><i class="fas fa-city"></i></div>
+                <div class="uso-txt"><strong>Decisiones de ordenamiento territorial</strong><span>La IA puede ayudar a explorar escenarios, pero la decisión final sobre un territorio y quienes lo habitan es una responsabilidad profesional y política que no se delega en un modelo.</span></div>
+            </div>
+            <div class="uso-item cuidado">
+                <div class="uso-ico"><i class="fas fa-people-group"></i></div>
+                <div class="uso-txt"><strong>Información sobre comunidades y territorios sensibles</strong><span>Pueblos originarios, sitios arqueológicos, zonas de conservación o comunidades en situación de vulnerabilidad requieren un cuidado adicional: la IA no reemplaza el consentimiento ni el vínculo directo con la comunidad.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATOS Y CONFIDENCIALIDAD -->
+    <section class="est-section" id="datos">
+        <div class="inst-tag">Protección de datos</div>
+        <h2>Datos y confidencialidad</h2>
+        <p>
+            Muchas herramientas de IA de uso general procesan la información que se les entrega en
+            servidores de terceros, y algunas la usan para entrenar futuros modelos salvo que se
+            configure lo contrario. Antes de ingresar información a una de estas herramientas,
+            conviene preguntarse si se tiene autorización para compartirla fuera del equipo de
+            trabajo.
+        </p>
+        <div class="note-box">
+            <strong>Especial atención a:</strong> datos personales de terceros, información bajo
+            confidencialidad contractual o convenio institucional, coordenadas exactas de sitios
+            sensibles (arqueológicos, de comunidades, de especies protegidas) y cualquier dato que
+            la propia comunidad o cliente no haya autorizado a compartir. En caso de duda, se anonimiza
+            o agrega el dato antes de usarlo en una herramienta de IA, o directamente no se usa.
+        </div>
+    </section>
+
+    <!-- TRANSPARENCIA -->
+    <section class="est-section" id="transparencia">
+        <div class="inst-tag">Buenas prácticas</div>
+        <h2>Transparencia sobre el uso de IA</h2>
+        <p>
+            Cuando el uso de IA contribuyó de forma sustantiva a un informe, estudio o publicación
+            (más allá de edición menor de redacción), se sugiere declararlo, de forma similar a como
+            se declaran otras fuentes o herramientas metodológicas: qué herramienta se usó, para qué
+            parte del trabajo, y qué revisión humana se aplicó después. Esto protege tanto al
+            profesional como a quien recibe el trabajo.
+        </p>
+    </section>
+
+    <!-- RESPONSABILIDAD PROFESIONAL -->
+    <section class="est-section" id="responsabilidad">
+        <div class="inst-tag">Ejercicio profesional</div>
+        <h2>Verificación y responsabilidad profesional</h2>
+        <p>
+            El uso de inteligencia artificial no cambia el estándar profesional y ético con el que
+            se evalúa el trabajo de un geógrafo o geógrafa. La firma profesional en un informe —
+            explícita o implícita— sigue significando que esa persona respalda su contenido, haya
+            usado IA en el proceso o no. Frente a cualquier duda sobre una situación no cubierta por
+            esta guía, el criterio general del Código de Ética del Colegio y el Tribunal Ético
+            Nacional siguen siendo la referencia.
+        </p>
+        <div class="note-box">
+            <strong>Documento vivo:</strong> las herramientas de IA cambian rápido. Esta guía debiera
+            revisarse periódicamente junto con las comisiones técnicas del Colegio, en vez de
+            tratarse como un texto definitivo.
+        </div>
+    </section>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>
