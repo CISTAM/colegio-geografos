@@ -1,0 +1,10 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+    // Estos dos valores NO son secretos: la protección real de los datos la hacen
+    // las políticas de Row Level Security configuradas en Supabase, no ocultar
+    // esta clave. Reemplazar por los datos reales del proyecto (Supabase →
+    // Project Settings → API → Project URL / anon public key).
+    const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+    const SUPABASE_ANON_KEY = 'TU_ANON_KEY_AQUI';
+    window.sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>

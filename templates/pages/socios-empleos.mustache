@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Ofertas laborales para socios y socias del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Ofertas Laborales | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:700px;margin:0 auto;padding:0 2.5rem 6rem}
+
+        .oferta-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 1.6rem;margin-bottom:1rem}
+        .oferta-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.2rem}
+        .oferta-card .oferta-meta{font-size:.8rem;color:var(--gold);margin-bottom:.6rem;display:block}
+        .oferta-card p{color:var(--muted);font-size:.88rem;margin-bottom:.8rem}
+        .oferta-card a.contacto{color:var(--gold);text-decoration:none;font-size:.85rem;font-weight:600}
+
+        #estadoLista{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+        @media(max-width:600px){main{padding:0 1.5rem 4rem}}
+    </style>
+</head>
+<body>
+
+{{> supabase-config}}
+{{> auth-guard}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Portal de Socios / Ofertas Laborales</div>
+    <h1>Ofertas <em>Laborales</em></h1>
+    <p>Oportunidades de trabajo dirigidas a geógrafas y geógrafos, publicadas por la directiva.</p>
+</div>
+
+{{> socios-subnav}}
+
+<main>
+    <p id="estadoLista">Cargando ofertas…</p>
+    <div id="listaOfertas"></div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+document.addEventListener('socios:auth-ready', async () => {
+    const estadoLista = document.getElementById('estadoLista');
+    const lista = document.getElementById('listaOfertas');
+
+    const { data, error } = await window.sb
+        .from('ofertas_laborales')
+        .select('*')
+        .eq('activo', true)
+        .order('publicado_en', { ascending: false });
+
+    if (error) {
+        estadoLista.textContent = 'No se pudieron cargar las ofertas laborales. Intenta de nuevo en unos segundos.';
+        return;
+    }
+
+    if (!data.length) {
+        estadoLista.textContent = 'No hay ofertas laborales publicadas por el momento.';
+        return;
+    }
+
+    estadoLista.style.display = 'none';
+    lista.innerHTML = data.map((oferta) => `
+        <div class="oferta-card">
+            <strong>${oferta.titulo}</strong>
+            <span class="oferta-meta">${[oferta.empresa, oferta.ubicacion].filter(Boolean).join(' · ')}</span>
+            ${oferta.descripcion ? `<p>${oferta.descripcion}</p>` : ''}
+            ${oferta.contacto ? `<a class="contacto" href="${oferta.contacto}" target="_blank" rel="noopener">Postular / más información <i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
+        </div>
+    `).join('');
+});
+</script>
+
+</body>
+</html>

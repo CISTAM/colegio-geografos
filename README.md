@@ -1,9 +1,7 @@
-# Colegio de Geógrafas y Geógrafos de Chile: Propuesta de sitio
+# Colegio de Geógrafas y Geógrafos de Chile: sitio oficial
 
-**Esto es un mockup**, no el sitio oficial del Colegio. El sitio actual sigue siendo
+Sitio oficial del Colegio de Geógrafas y Geógrafos de Chile A.G., que reemplaza al anterior en
 [colegiodegeografasygeografosdechileag.weebly.com](https://colegiodegeografasygeografosdechileag.weebly.com/).
-Esta es una propuesta de diseño para modernizar esa presencia web, pensada para mostrarle a
-la directiva, no reemplaza nada todavía.
 
 ## Cómo está armado el sitio
 
@@ -15,16 +13,20 @@ en cada página.
 ```
 templates/
   partials/
-    head-shared.mustache   ← fuentes, variables CSS, estilos de nav/mega-menú/banner
-    nav.mustache            ← la barra de navegación completa (igual en todas las páginas)
-    mockup-banner.mustache  ← el aviso amarillo de "esto es una propuesta"
-    footer-simple.mustache  ← footer de una línea (todas las páginas menos el home)
-    footer-home.mustache    ← footer de 3 columnas (solo index.html)
-    nav-script.mustache     ← script del botón hamburguesa
+    head-shared.mustache    ← fuentes, variables CSS, estilos de nav/mega-menú/etc.
+    nav.mustache             ← la barra de navegación completa (igual en todas las páginas)
+    footer-simple.mustache   ← footer de una línea (todas las páginas menos el home)
+    footer-home.mustache     ← footer de 3 columnas (solo index.html)
+    nav-script.mustache      ← script del botón hamburguesa
+    supabase-config.mustache ← cliente de Supabase (URL + anon key), en páginas del Portal de Socios
+    auth-guard.mustache      ← redirige al login si no hay sesión, en páginas protegidas
+    socios-subnav.mustache   ← subnav + botón de cerrar sesión del Portal de Socios
   pages/
     index.mustache, institucion.mustache, regiones.mustache, publicidad.mustache,
     estudios.mustache, unete.mustache, registro.mustache, gracias.mustache,
-    acerca-de.mustache, privacidad.mustache
+    acerca-de.mustache, privacidad.mustache, socios-login.mustache,
+    socios-recuperar.mustache, socios-actualizar-clave.mustache, socios.mustache,
+    socios-directorio.mustache, socios-empleos.mustache, socios-beneficios.mustache
 build.js   ← arma los .html finales
 ```
 
@@ -62,6 +64,9 @@ Y se commitean tanto las plantillas como los `.html` generados: GitHub Pages sir
 - `gracias.html`: página de retorno tras el pago de la cuota de incorporación.
 - `acerca-de.html`: la idea general detrás del Colegio.
 - `privacidad.html`: política de privacidad de referencia.
+- `socios-login.html`, `socios-recuperar.html`, `socios-actualizar-clave.html`, `socios.html`,
+  `socios-directorio.html`, `socios-empleos.html`, `socios-beneficios.html`: Portal de Socios
+  (login con correo y contraseña vía Supabase). Ver sección "Portal de Socios" más abajo.
 - `api/crear-preferencia.js`: función serverless (Vercel) que crea la preferencia de pago en
   MercadoPago para la cuota de incorporación. El Access Token nunca se expone al navegador.
 
@@ -75,19 +80,21 @@ Cada persona que se incorpora recibe un identificador único con formato `CGG-AA
 Ese número es lo que después se puede verificar públicamente en `registro.html`, sin exponer
 datos personales de nadie.
 
-**Importante:** no existe todavía una base de datos real de colegiados ni un proceso
-automático que genere y guarde ese número. Hoy el flujo es:
+El alta sigue siendo manual (no hay generación ni verificación automática del número). Hoy el
+flujo es:
 
 1. La persona completa el formulario y paga la cuota en `unete.html` (esto sí es un pago real
    de MercadoPago, una vez que la directiva configure su token, ver abajo).
 2. La directiva revisa manualmente el título profesional (esto no se puede automatizar del
    todo, alguien tiene que verificar el título).
-3. La directiva asigna el número de colegiado y lo comunica por correo.
-4. Recién ahí esa persona podría cargarse al Registro Nacional real, que hoy no existe como
-   base de datos, solo como maqueta con 3 ejemplos ficticios en `registro.html`.
+3. La directiva asigna el número de colegiado, y crea manualmente su cuenta del Portal de
+   Socios (ver sección "Portal de Socios" más abajo) y su fila en la tabla `socios` de Supabase.
+4. Esa persona ya queda visible en el Directorio de Socios y en el Registro Nacional público
+   (`registro.html`), y puede entrar al Portal de Socios con su correo y contraseña.
 
-Construir el registro real (base de datos y alta automática) es el siguiente paso técnico,
-pendiente de que la directiva confirme que este flujo de afiliación y cuota le sirve así.
+La base de datos real (Supabase) y el Portal de Socios ya están construidos (ver más abajo);
+lo que falta es correr la configuración de Supabase y migrar a los socios actuales — ver
+"Portal de Socios".
 
 ## Credencial digital con QR (vista previa)
 
@@ -108,6 +115,45 @@ quien la completa:
 
 Cuando exista el Registro Nacional real, el paso natural es que el QR pase a apuntar a una URL
 de verificación (`registro.html?id=CGG-AAAA-####`) en vez de repetir los datos en texto plano.
+Esa es exactamente la credencial que ya muestra `socios.html` (ver "Portal de Socios") una vez
+que la persona tiene su fila real en la base de datos.
+
+## Portal de Socios
+
+Login con correo y contraseña (Supabase Auth) para socios ya incorporados. Una vez dentro:
+
+- `socios.html`: credencial digital real, con QR que apunta a `registro.html?id=<numero>` para
+  verificarla públicamente.
+- `socios-directorio.html`: busca a otros socios por nombre o capítulo regional. Muestra
+  únicamente número de colegiado, nombre, capítulo y estado — nunca RUT ni correo.
+- `socios-empleos.html`: ofertas laborales, cargadas por la directiva.
+- `socios-beneficios.html`: convenios/beneficios para socios, cargados por la directiva.
+
+**Cómo funciona técnicamente:** el sitio sigue siendo estático — el navegador habla
+directamente con [Supabase](https://supabase.com) (Postgres + Auth) usando la librería
+`@supabase/supabase-js` vía CDN, igual que `qrcode` en `unete.html`. No hay ninguna función
+serverless nueva para esto. La URL y el "anon key" de Supabase están directamente en
+`templates/partials/supabase-config.mustache` — no son secretos, la protección real de los
+datos la hacen las políticas de Row Level Security (RLS) de la base de datos, definidas en
+`supabase/schema.sql`.
+
+**Para dejarlo funcionando (una sola vez):**
+
+1. Crear un proyecto en [supabase.com](https://supabase.com).
+2. Reemplazar `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `templates/partials/supabase-config.mustache`
+   por los del proyecto (Project Settings → API), y correr `npm run build`.
+3. Correr el contenido de `supabase/schema.sql` en el SQL Editor de Supabase. Ese archivo trae,
+   en comentarios, cómo verificar que la vista `directorio_publico` quedó bien configurada
+   (crítico para que el directorio no filtre RUT/correo, ver el archivo para el detalle).
+4. Migrar a los socios actuales: completar un `.env` local (a partir de `.env.example`) con
+   `SUPABASE_URL` y el `service_role key` del proyecto, armar un CSV con los socios reales, y
+   correr `node scripts/migrar-socios.js ruta/al/archivo.csv` (ver comentarios en
+   `scripts/migrar-socios.js` para el formato exacto). Esto crea la cuenta de cada socio
+   (Supabase les manda un correo para elegir su contraseña) y su fila en `socios`.
+5. Para altas nuevas de ahí en adelante, la directiva repite el paso 4 para una persona (o usa
+   directamente "Invite user" en el panel de Supabase + agrega la fila en la tabla `socios`
+   desde el Table Editor). No hay panel de administración propio todavía — cargar ofertas
+   laborales y beneficios también se hace directo desde el Table Editor de Supabase.
 
 ## Publicidad de auspiciadores
 
@@ -131,7 +177,9 @@ Lo que falta y quedó marcado explícitamente como pendiente (no se inventó nin
 
 - **Premio Nacional de Geografía**: no existe formalmente todavía.
 - **Reglamento de Premios y Distinciones**: en desarrollo, sin aprobar.
-- **Registro Nacional real**: hoy es una demo con 3 IDs ficticios, falta la base de datos.
+- **Registro Nacional real**: `registro.html` sigue siendo una demo con 3 IDs ficticios. La base
+  de datos y el Portal de Socios ya existen (ver "Portal de Socios"); falta correr esa
+  configuración y migrar a los socios reales para conectar `registro.html` a los datos reales.
 - **Composición actual del Tribunal Ético y texto del código de ética**: pendientes de
   confirmación.
 - **Postgrado y diplomados de Geografía**: sin listar, no hay datos verificados que publicar.

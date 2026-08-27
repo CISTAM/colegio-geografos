@@ -1,0 +1,19 @@
+<script>
+    // Protege esta página: si no hay sesión de socio, redirige al login.
+    // Una vez confirmada la sesión, dispara "socios:auth-ready" para que el
+    // script propio de cada página cargue sus datos.
+    (async () => {
+        const { data: { session } } = await window.sb.auth.getSession();
+        if (!session) {
+            const next = encodeURIComponent(location.pathname + location.search);
+            location.replace(`socios-login.html?next=${next}`);
+            return;
+        }
+        window.sesionSocio = session;
+        document.dispatchEvent(new CustomEvent('socios:auth-ready', { detail: { session } }));
+    })();
+
+    window.sb.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') location.replace('socios-login.html');
+    });
+</script>

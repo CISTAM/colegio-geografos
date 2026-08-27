@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Elige tu contraseña de acceso al Portal de Socios del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Elegir contraseña | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+    {{> supabase-config}}
+
+    <style>
+        main{max-width:420px;margin:0 auto;padding:2rem 2.5rem 6rem}
+        form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:1rem}
+        label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:.4rem}
+        input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;color:var(--text);font-size:.88rem;font-family:'Inter',sans-serif}
+        input::placeholder{color:#5f7a89}
+        input:focus{outline:none;border-color:var(--gold)}
+        .btn-fill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:linear-gradient(135deg,var(--gold),#3f7d63);color:#0b2118;padding:.9rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s;border:none;cursor:pointer;width:100%}
+        .btn-fill:hover{transform:translateY(-2px);box-shadow:0 10px 35px var(--gold-glow)}
+        .btn-fill:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+        .form-error{background:rgba(217,83,79,.12);border:1px solid rgba(217,83,79,.4);color:#e35b5b;border-radius:8px;padding:.7rem .9rem;font-size:.82rem;display:none}
+        .form-error.show{display:block}
+        @media(max-width:600px){main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> nav}}
+
+<div class="page-header" style="text-align:center;max-width:900px">
+    <div class="breadcrumb" style="margin:0 auto 1.2rem"><a href="index.html">Inicio</a> / Elegir contraseña</div>
+    <h1>Elige tu <em>contraseña</em></h1>
+    <p style="margin:0 auto">Define la contraseña con la que vas a ingresar al Portal de Socios.</p>
+</div>
+
+<main>
+    <form id="claveForm" style="display:none">
+        <div class="form-error" id="claveError"></div>
+        <div>
+            <label for="clave">Nueva contraseña</label>
+            <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" required minlength="8" autocomplete="new-password">
+        </div>
+        <div>
+            <label for="clave2">Repite la contraseña</label>
+            <input type="password" id="clave2" name="clave2" placeholder="Mínimo 8 caracteres" required minlength="8" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-fill" id="claveBtn"><i class="fas fa-key"></i> Guardar contraseña</button>
+    </form>
+
+    <div class="note-box" id="linkInvalido" style="display:none">
+        <strong>Este enlace no es válido o ya expiró.</strong> Solicita uno nuevo desde
+        <a href="socios-recuperar.html" style="color:var(--gold)">Recuperar contraseña</a>, o escribe a
+        <a href="mailto:agcolegiodegeografosygeografas@gmail.com" style="color:var(--gold)">agcolegiodegeografosygeografas@gmail.com</a>
+        si el problema persiste.
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+(() => {
+    const form = document.getElementById('claveForm');
+    const linkInvalido = document.getElementById('linkInvalido');
+    let sesionLista = false;
+
+    function mostrarFormulario() {
+        if (sesionLista) return;
+        sesionLista = true;
+        form.style.display = 'flex';
+    }
+
+    window.sb.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && session)) mostrarFormulario();
+    });
+
+    // Si el enlace ya fue procesado (o la pestaña se recargó) puede que la
+    // sesión ya exista sin disparar un nuevo evento: se revisa aparte.
+    window.sb.auth.getSession().then(({ data: { session } }) => {
+        if (session) mostrarFormulario();
+    });
+
+    // Si después de unos segundos no hay sesión, el enlace era inválido/expiró.
+    setTimeout(() => { if (!sesionLista) linkInvalido.style.display = 'block'; }, 4000);
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('claveBtn');
+        const errorBox = document.getElementById('claveError');
+        errorBox.classList.remove('show');
+
+        const clave = document.getElementById('clave').value;
+        const clave2 = document.getElementById('clave2').value;
+        if (clave !== clave2) {
+            errorBox.textContent = 'Las contraseñas no coinciden.';
+            errorBox.classList.add('show');
+            return;
+        }
+
+        const textoOriginal = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando…';
+
+        const { error } = await window.sb.auth.updateUser({ password: clave });
+
+        if (error) {
+            errorBox.textContent = 'No se pudo guardar la contraseña. Intenta de nuevo.';
+            errorBox.classList.add('show');
+            btn.innerHTML = textoOriginal;
+            btn.disabled = false;
+            return;
+        }
+        location.href = 'socios.html';
+    });
+})();
+</script>
+
+</body>
+</html>

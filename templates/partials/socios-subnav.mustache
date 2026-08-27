@@ -1,0 +1,13 @@
+<div class="socios-subnav">
+    <a href="socios.html"><i class="fas fa-id-badge"></i> Credencial</a>
+    <a href="socios-directorio.html"><i class="fas fa-users"></i> Directorio</a>
+    <a href="socios-empleos.html"><i class="fas fa-briefcase"></i> Ofertas Laborales</a>
+    <a href="socios-beneficios.html"><i class="fas fa-gift"></i> Beneficios</a>
+    <button type="button" id="cerrarSesionBtn"><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button>
+</div>
+<script>
+    document.getElementById('cerrarSesionBtn').addEventListener('click', async () => {
+        await window.sb.auth.signOut();
+        location.href = 'socios-login.html';
+    });
+</script>

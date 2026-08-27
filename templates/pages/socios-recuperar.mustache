@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Recupera el acceso a tu cuenta del Portal de Socios del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Recuperar contraseña | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+    {{> supabase-config}}
+
+    <style>
+        main{max-width:420px;margin:0 auto;padding:2rem 2.5rem 6rem}
+        form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:1rem}
+        label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:.4rem}
+        input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;color:var(--text);font-size:.88rem;font-family:'Inter',sans-serif}
+        input::placeholder{color:#5f7a89}
+        input:focus{outline:none;border-color:var(--gold)}
+        .btn-fill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:linear-gradient(135deg,var(--gold),#3f7d63);color:#0b2118;padding:.9rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s;border:none;cursor:pointer;width:100%}
+        .btn-fill:hover{transform:translateY(-2px);box-shadow:0 10px 35px var(--gold-glow)}
+        .btn-fill:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+        .form-note{font-size:.8rem;color:var(--muted);text-align:center}
+        .form-note a{color:var(--gold);text-decoration:none}
+        .form-ok{background:var(--gold-dim);border:1px solid rgba(108,171,143,.3);color:var(--text);border-radius:8px;padding:.9rem 1rem;font-size:.85rem;display:none}
+        .form-ok.show{display:block}
+        @media(max-width:600px){main{padding:1.5rem}}
+    </style>
+</head>
+<body>
+
+{{> nav}}
+
+<div class="page-header" style="text-align:center;max-width:900px">
+    <div class="breadcrumb" style="margin:0 auto 1.2rem"><a href="index.html">Inicio</a> / Recuperar contraseña</div>
+    <h1>Recuperar <em>contraseña</em></h1>
+    <p style="margin:0 auto">Ingresa tu correo y te enviaremos un enlace para elegir una nueva contraseña.</p>
+</div>
+
+<main>
+    <form id="recuperarForm">
+        <div>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tu@correo.cl" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn-fill" id="recuperarBtn"><i class="fas fa-paper-plane"></i> Enviar enlace</button>
+        <div class="form-ok" id="recuperarOk">Si ese correo está registrado, te enviamos un enlace para restablecer tu contraseña. Revisa también tu carpeta de spam.</div>
+        <p class="form-note"><a href="socios-login.html">Volver al ingreso</a></p>
+    </form>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+document.getElementById('recuperarForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('recuperarBtn');
+    const ok = document.getElementById('recuperarOk');
+    const correo = document.getElementById('correo').value.trim();
+
+    const textoOriginal = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando…';
+
+    await window.sb.auth.resetPasswordForEmail(correo, {
+        redirectTo: `${location.origin}${location.pathname.replace('socios-recuperar.html', 'socios-actualizar-clave.html')}`,
+    });
+
+    // Se muestra el mismo mensaje exista o no el correo, para no revelar
+    // qué correos están registrados como socios.
+    ok.classList.add('show');
+    btn.innerHTML = textoOriginal;
+    btn.disabled = false;
+});
+</script>
+
+</body>
+</html>

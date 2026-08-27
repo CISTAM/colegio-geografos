@@ -2,11 +2,12 @@
   "name": "colegio-geografos-chile",
   "version": "1.0.0",
   "private": true,
-  "description": "Propuesta de sitio para el Colegio de Geógrafas y Geógrafos de Chile A.G.",
+  "description": "Sitio del Colegio de Geógrafas y Geógrafos de Chile A.G.",
   "main": "dev-server.js",
   "scripts": {
     "build": "node build.js",
-    "start": "node dev-server.js"
+    "start": "node dev-server.js",
+    "migrar-socios": "node scripts/migrar-socios.js"
   },
   "repository": {
     "type": "git",
@@ -14,6 +15,8 @@
   },
   "license": "ISC",
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "csv-parse": "^5.5.6",
     "mustache": "^4.2.0"
   }
 }

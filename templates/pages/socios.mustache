@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Portal de Socios: credencial digital, directorio, ofertas laborales y beneficios del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Portal de Socios | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:700px;margin:0 auto;padding:0 2.5rem 6rem}
+
+        .cred-card{background:linear-gradient(150deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:16px;padding:1.6rem 1.8rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+        .cred-card-top{display:flex;align-items:center;gap:.9rem;padding-bottom:1.1rem;margin-bottom:1.1rem;border-bottom:1px solid var(--border)}
+        .cred-logo{width:44px;height:44px;flex-shrink:0}
+        .cred-card-title strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.88rem;line-height:1.3}
+        .cred-card-title span{font-size:.74rem;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+        .cred-card-body{display:flex;gap:1.6rem;align-items:flex-start;flex-wrap:wrap}
+        .cred-fields{flex:1;min-width:260px;display:flex;flex-direction:column;gap:.7rem}
+        .cred-fields div{display:flex;flex-direction:column;gap:.15rem}
+        .cred-fields label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+        .cred-fields span{font-size:.92rem;color:var(--text);font-weight:500}
+        .cred-id{color:var(--gold) !important;font-family:'JetBrains Mono',monospace;font-size:.9rem !important}
+        .estado-activo{color:#3fbf6b !important}
+        .estado-suspendido,.estado-inactivo{color:#e35b5b !important}
+        .cred-qr{display:flex;flex-direction:column;align-items:center;gap:.5rem;flex-shrink:0}
+        .cred-qr canvas{border-radius:8px;background:var(--text)}
+        .cred-qr span{font-size:.68rem;color:var(--muted);text-align:center;max-width:120px}
+        .btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:none;border:1px solid var(--border);color:var(--muted);padding:.6rem 1.2rem;border-radius:8px;font-size:.82rem;cursor:pointer;margin-top:1.2rem;transition:all .25s}
+        .btn-outline:hover{color:var(--gold);border-color:var(--gold)}
+
+        .accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+        .acceso-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem;text-decoration:none;display:flex;flex-direction:column;gap:.5rem}
+        .acceso-card i{color:var(--gold);font-size:1.2rem}
+        .acceso-card strong{color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+        .acceso-card span{color:var(--muted);font-size:.82rem}
+        .acceso-card:hover{border-color:var(--gold)}
+
+        #estadoCarga{color:var(--muted);font-size:.9rem;padding:2rem 0}
+
+        @media print{
+            body *{visibility:hidden}
+            .cred-card,.cred-card *{visibility:visible}
+            .cred-card{position:absolute;top:0;left:0;box-shadow:none}
+        }
+        @media(max-width:600px){main{padding:0 1.5rem 4rem}}
+    </style>
+</head>
+<body>
+
+{{> supabase-config}}
+{{> auth-guard}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Portal de Socios</div>
+    <h1>Portal de <em>Socios</em></h1>
+    <p>Tu credencial digital y accesos como socio o socia del Colegio.</p>
+</div>
+
+{{> socios-subnav}}
+
+<main>
+    <p id="estadoCarga">Cargando tu credencial…</p>
+
+    <div class="cred-card" id="credCard" style="display:none">
+        <div class="cred-card-top">
+            <img src="assets/img/logo_completoV2.png" alt="" class="cred-logo">
+            <div class="cred-card-title">
+                <strong>Colegio de Geógrafas y Geógrafos de Chile A.G.</strong>
+                <span>Credencial de colegiatura</span>
+            </div>
+        </div>
+        <div class="cred-card-body">
+            <div class="cred-fields">
+                <div><label>Nombre</label><span id="credNombre">—</span></div>
+                <div><label>N.° de colegiado</label><span class="cred-id" id="credId">—</span></div>
+                <div><label>N.° de socio (registro legal)</label><span id="credNumeroLegal">—</span></div>
+                <div><label>Capítulo regional</label><span id="credCapitulo">—</span></div>
+                <div><label>Estado</label><span id="credEstado">—</span></div>
+            </div>
+            <div class="cred-qr">
+                <canvas id="credQr" width="120" height="120"></canvas>
+                <span>Verifica esta credencial en el Registro Nacional</span>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn-outline" id="imprimirCred" style="display:none"><i class="fas fa-print"></i> Imprimir credencial</button>
+
+    <div class="accesos">
+        <a class="acceso-card" href="socios-directorio.html"><i class="fas fa-users"></i><strong>Directorio de Socios</strong><span>Busca a otros colegiados por nombre o capítulo regional.</span></a>
+        <a class="acceso-card" href="socios-empleos.html"><i class="fas fa-briefcase"></i><strong>Ofertas Laborales</strong><span>Oportunidades de trabajo para geógrafas y geógrafos.</span></a>
+        <a class="acceso-card" href="socios-beneficios.html"><i class="fas fa-gift"></i><strong>Beneficios</strong><span>Convenios y beneficios disponibles para socios.</span></a>
+    </div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+<script>
+document.addEventListener('socios:auth-ready', async (e) => {
+    const session = e.detail.session;
+    const estadoCarga = document.getElementById('estadoCarga');
+
+    const { data: socio, error } = await window.sb
+        .from('socios')
+        .select('*')
+        .eq('user_id', session.user.id)
+        .single();
+
+    if (error || !socio) {
+        estadoCarga.textContent = 'No encontramos un perfil de socio asociado a tu cuenta. Escribe a agcolegiodegeografosygeografas@gmail.com para que la directiva revise tu incorporación.';
+        return;
+    }
+
+    estadoCarga.style.display = 'none';
+    document.getElementById('credNombre').textContent = socio.nombre;
+    document.getElementById('credId').textContent = socio.numero_colegiado;
+    document.getElementById('credNumeroLegal').textContent = socio.numero_socio_legal;
+    document.getElementById('credCapitulo').textContent = socio.capitulo_regional || '—';
+
+    const estadoSpan = document.getElementById('credEstado');
+    estadoSpan.textContent = socio.estado.charAt(0).toUpperCase() + socio.estado.slice(1);
+    estadoSpan.classList.add(`estado-${socio.estado}`);
+
+    document.getElementById('credCard').style.display = 'block';
+    document.getElementById('imprimirCred').style.display = 'inline-flex';
+
+    const urlVerificacion = `${location.origin}/registro.html?id=${encodeURIComponent(socio.numero_colegiado)}`;
+    QRCode.toCanvas(document.getElementById('credQr'), urlVerificacion, {
+        width: 120, margin: 1, color: { dark: '#0a1a1f', light: '#eaf5f7' },
+    }, (err) => { if (err) console.error(err); });
+});
+
+document.getElementById('imprimirCred').addEventListener('click', () => window.print());
+</script>
+
+</body>
+</html>

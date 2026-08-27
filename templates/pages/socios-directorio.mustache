@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Directorio de socios y socias del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Directorio de Socios | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:700px;margin:0 auto;padding:0 2.5rem 6rem}
+
+        .search-box{display:flex;gap:.7rem;margin-bottom:1.6rem}
+        .search-box input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;color:var(--text);font-size:.9rem;font-family:'Inter',sans-serif}
+        .search-box input::placeholder{color:#5f7a89}
+
+        .socio-row{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.7rem}
+        .socio-row strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+        .socio-row span{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+        .socio-row .id-tag{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:.8rem;flex-shrink:0;white-space:nowrap}
+
+        #estadoLista{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+        @media(max-width:600px){main{padding:0 1.5rem 4rem}.socio-row{flex-direction:column;align-items:flex-start;gap:.3rem}}
+    </style>
+</head>
+<body>
+
+{{> supabase-config}}
+{{> auth-guard}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Portal de Socios / Directorio</div>
+    <h1>Directorio de <em>Socios</em></h1>
+    <p>Busca por nombre o capítulo regional. Solo se muestran el nombre, número de colegiado, capítulo y estado de cada socio, nunca el RUT ni otros datos personales.</p>
+</div>
+
+{{> socios-subnav}}
+
+<main>
+    <div class="search-box">
+        <input type="text" id="buscarInput" placeholder="Nombre o capítulo regional…" autocomplete="off">
+    </div>
+
+    <p id="estadoLista">Cargando directorio…</p>
+    <div id="listaSocios"></div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+async function cargarDirectorio(query) {
+    const estadoLista = document.getElementById('estadoLista');
+    const lista = document.getElementById('listaSocios');
+
+    let q = window.sb.from('directorio_publico').select('*').order('nombre').limit(100);
+    if (query) q = q.or(`nombre.ilike.%${query}%,capitulo_regional.ilike.%${query}%,numero_colegiado.ilike.%${query}%`);
+
+    const { data, error } = await q;
+
+    if (error) {
+        estadoLista.style.display = 'block';
+        estadoLista.textContent = 'No se pudo cargar el directorio. Intenta de nuevo en unos segundos.';
+        lista.innerHTML = '';
+        return;
+    }
+
+    if (!data.length) {
+        estadoLista.style.display = 'block';
+        estadoLista.textContent = 'No se encontraron socios con ese criterio de búsqueda.';
+        lista.innerHTML = '';
+        return;
+    }
+
+    estadoLista.style.display = 'none';
+    lista.innerHTML = data.map((socio) => `
+        <div class="socio-row">
+            <div>
+                <strong>${socio.nombre}</strong>
+                <span>${socio.capitulo_regional || 'Sin capítulo asignado'} · ${socio.estado.charAt(0).toUpperCase() + socio.estado.slice(1)}</span>
+            </div>
+            <span class="id-tag">${socio.numero_colegiado}</span>
+        </div>
+    `).join('');
+}
+
+document.addEventListener('socios:auth-ready', () => { cargarDirectorio(''); });
+
+let debounceTimer;
+document.getElementById('buscarInput').addEventListener('input', (e) => {
+    clearTimeout(debounceTimer);
+    const valor = e.target.value.trim();
+    debounceTimer = setTimeout(() => cargarDirectorio(valor), 300);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Beneficios y convenios disponibles para socios y socias del Colegio de Geógrafas y Geógrafos de Chile A.G.">
+    <title>Beneficios | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:700px;margin:0 auto;padding:0 2.5rem 6rem}
+
+        .beneficio-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem 1.6rem;margin-bottom:1rem}
+        .beneficio-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.2rem}
+        .beneficio-card .beneficio-categoria{font-size:.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;display:block}
+        .beneficio-card p{color:var(--muted);font-size:.88rem;margin-bottom:.8rem}
+        .beneficio-card a.link{color:var(--gold);text-decoration:none;font-size:.85rem;font-weight:600}
+
+        #estadoLista{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+        @media(max-width:600px){main{padding:0 1.5rem 4rem}}
+    </style>
+</head>
+<body>
+
+{{> supabase-config}}
+{{> auth-guard}}
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Portal de Socios / Beneficios</div>
+    <h1>Beneficios para <em>Socios</em></h1>
+    <p>Convenios y beneficios disponibles exclusivamente para socios y socias del Colegio.</p>
+</div>
+
+{{> socios-subnav}}
+
+<main>
+    <p id="estadoLista">Cargando beneficios…</p>
+    <div id="listaBeneficios"></div>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+<script>
+document.addEventListener('socios:auth-ready', async () => {
+    const estadoLista = document.getElementById('estadoLista');
+    const lista = document.getElementById('listaBeneficios');
+
+    const { data, error } = await window.sb
+        .from('beneficios')
+        .select('*')
+        .eq('activo', true)
+        .order('orden', { ascending: true });
+
+    if (error) {
+        estadoLista.textContent = 'No se pudieron cargar los beneficios. Intenta de nuevo en unos segundos.';
+        return;
+    }
+
+    if (!data.length) {
+        estadoLista.textContent = 'La directiva todavía no ha cargado beneficios. Vuelve a revisar más adelante.';
+        return;
+    }
+
+    estadoLista.style.display = 'none';
+    lista.innerHTML = data.map((beneficio) => `
+        <div class="beneficio-card">
+            <strong>${beneficio.titulo}</strong>
+            ${beneficio.categoria ? `<span class="beneficio-categoria">${beneficio.categoria}</span>` : ''}
+            ${beneficio.descripcion ? `<p>${beneficio.descripcion}</p>` : ''}
+            ${beneficio.link ? `<a class="link" href="${beneficio.link}" target="_blank" rel="noopener">Ver más <i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
+        </div>
+    `).join('');
+});
+</script>
+
+</body>
+</html>
