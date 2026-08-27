@@ -7,20 +7,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="assets/img/logo_completoV2.png">
-
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         :root{
-            --bg:#0a1420;--bg2:#0d1c2e;--bg3:#122438;
-            --gold:#d4a843;--gold-dim:rgba(212,168,67,.12);--gold-glow:rgba(212,168,67,.35);
-            --teal:#2dd4bf;--teal-dim:rgba(45,212,191,.12);
-            --text:#eef2f7;--muted:#8ba0b8;
-            --border:rgba(212,168,67,.15);--r:12px
+            --bg:#0a1a1f;--bg2:#0e2429;--bg3:#143138;
+            --gold:#6cab8f;--gold-dim:rgba(108,171,143,.12);--gold-glow:rgba(108,171,143,.35);
+            --teal:#2b6f9c;--teal-dim:rgba(43,111,156,.12);
+            --text:#eaf5f7;--muted:#93a8b8;
+            --border:rgba(108,171,143,.15);--r:12px
         }
         html{scroll-behavior:smooth}
         body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
@@ -37,9 +37,8 @@
             z-index:-1;
         }
         a{color:inherit}
-
-        .mockup-banner{background:var(--gold);color:#1a1206;text-align:center;font-size:.8rem;font-weight:600;padding:.55rem 1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
-
+    
+    
         nav{position:sticky;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,20,32,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
         .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
         .logo-text{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:700;color:var(--text);line-height:1.2}
@@ -48,7 +47,7 @@
         .nav-links{display:flex;gap:1.3rem;list-style:none;align-items:center}
         .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .3s;position:relative;white-space:nowrap}
         .nav-links a:hover{color:var(--gold)}
-        .nav-cta{background:linear-gradient(135deg,var(--gold),#a9781f) !important;color:#1a1206 !important;padding:.5rem 1.1rem;border-radius:7px;font-weight:700 !important}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),#3f7d63) !important;color:#0b2118 !important;padding:.5rem 1.1rem;border-radius:7px;font-weight:700 !important}
         .nav-cta:hover{box-shadow:0 4px 22px var(--gold-glow);transform:translateY(-1px)}
         .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
         .back{font-size:.85rem;color:var(--muted);text-decoration:none}
@@ -64,7 +63,7 @@
             .mega-dropdown{display:block !important;position:static;transform:none;background:none;border:none;box-shadow:none;padding:.2rem 0 .3rem 1.1rem;margin-top:.3rem;grid-template-columns:1fr}
             .mega-dropdown a{padding:.5rem 0}
         }
-
+    
         .page-header{padding:4rem 2.5rem 1rem;max-width:1100px;margin:0 auto}
         .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:1.2rem}
         .breadcrumb a{color:var(--muted);text-decoration:none}
@@ -73,12 +72,18 @@
         .page-header h1 em{font-style:normal;color:var(--gold)}
         .page-header p{color:var(--muted);max-width:660px;font-size:1rem}
         @media(max-width:600px){.page-header{padding:3rem 1.5rem 1rem}}
-
+    
         .note-box{background:var(--bg3);border:1px dashed var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7;margin:1.6rem 0}
         .note-box strong{color:var(--gold)}
-
+    
         .inst-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem}
         .inst-tag::before{content:'';width:22px;height:1px;background:var(--gold)}
+    
+        .socios-subnav{display:flex;flex-wrap:wrap;gap:.5rem;max-width:1100px;margin:0 auto;padding:0 2.5rem 1.5rem}
+        .socios-subnav a,.socios-subnav button{display:inline-flex;align-items:center;gap:.5rem;background:var(--bg2);border:1px solid var(--border);color:var(--muted);text-decoration:none;padding:.55rem 1rem;border-radius:8px;font-size:.82rem;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+        .socios-subnav a:hover,.socios-subnav button:hover{color:var(--gold);border-color:var(--gold)}
+        .socios-subnav button{margin-left:auto}
+        @media(max-width:600px){.socios-subnav{padding:0 1.5rem 1.5rem}.socios-subnav button{margin-left:0}}
     </style>
 
     <style>
@@ -102,8 +107,6 @@
     </style>
 </head>
 <body>
-
-<div class="mockup-banner"><i class="fas fa-triangle-exclamation"></i>&nbsp; Propuesta de sitio: mockup para revisión de la directiva, no es el sitio oficial del Colegio</div>
 
 <nav id="navbar">
     <a href="index.html" class="nav-logo">
@@ -132,6 +135,7 @@
         <li><a href="estudios.html">Estudios</a></li>
         <li><a href="index.html#beneficios">Beneficios</a></li>
         <li><a href="publicidad.html">Publicidad</a></li>
+        <li><a href="socios.html"><i class="fas fa-id-badge"></i> Portal de Socios</a></li>
         <li><a href="unete.html" class="nav-cta">Asociarme</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
@@ -194,9 +198,9 @@
     </section>
 </main>
 
-<footer style="background:#060c15;border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;color:var(--muted);font-size:.8rem">
+<footer style="background:#061012;border-top:1px solid var(--border);padding:2rem 2.5rem;text-align:center;color:var(--muted);font-size:.8rem">
     <a href="index.html" style="color:var(--muted);text-decoration:none">Inicio</a> · <a href="acerca-de.html" style="color:var(--muted);text-decoration:none">Acerca de</a> · <a href="privacidad.html" style="color:var(--muted);text-decoration:none">Política de Privacidad</a>
-    <div style="margin-top:.6rem">Propuesta de diseño, no reemplaza el sitio oficial vigente</div>
+    <div style="margin-top:.6rem">© 2026 Colegio de Geógrafas y Geógrafos de Chile A.G.</div>
 </footer>
 
 <script>

@@ -14,13 +14,13 @@
 
         .search-box{display:flex;gap:.7rem;margin:2rem 0}
         .search-box input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;color:var(--text);font-size:.9rem;font-family:'JetBrains Mono',monospace}
-        .search-box input::placeholder{color:#5a6b80;font-family:'Inter',sans-serif}
-        .search-box button{background:var(--gold);border:none;color:#1a1206;border-radius:8px;padding:.9rem 1.5rem;font-weight:700;font-size:.85rem;cursor:pointer}
-        .search-box button:hover{background:#e0bc63}
+        .search-box input::placeholder{color:#5f7a89;font-family:'Inter',sans-serif}
+        .search-box button{background:var(--gold);border:none;color:#0b2118;border-radius:8px;padding:.9rem 1.5rem;font-weight:700;font-size:.85rem;cursor:pointer}
+        .search-box button:hover{background:#8fc9ab}
 
         .result{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem;display:none;gap:1rem;align-items:flex-start}
         .result.show{display:flex}
-        .result.found{border-color:rgba(45,212,191,.4)}
+        .result.found{border-color:rgba(43,111,156,.4)}
         .result.notfound{border-color:rgba(217,83,79,.4)}
         .result-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
         .result.found .result-ico{background:var(--teal-dim);color:var(--teal)}
@@ -38,8 +38,6 @@
     </style>
 </head>
 <body>
-
-{{> mockup-banner}}
 
 {{> nav}}
 
