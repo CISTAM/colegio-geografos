@@ -13,58 +13,72 @@ regional y los instrumentos que fijan todo lo anterior.
 | Dato | Fuente | Confianza |
 | --- | --- | --- |
 | Comisiones del Senado | Reglamento del Senado, artículo 27, última modificación aprobada en sesión 4ª del 18 de marzo de 2025 | Alta: texto oficial |
-| Comisiones de la Cámara | Prensa del 17 de marzo de 2026 (La Tercera y BioBioChile), coincidentes entre sí | Media: no es fuente oficial |
-| Día y hora de sesión en la Cámara | Las dos notas anteriores, coincidentes | Media |
+| Comisiones de la Cámara, nombre, número y enlace | Listado oficial de comisiones legislativas de camara.cl, consultado el 27 de diciembre de 2026 | Alta: fuente oficial |
+| Día y hora de sesión en la Cámara | Prensa del 17 de marzo de 2026 (La Tercera y BioBioChile), coincidentes entre sí | Media: no es fuente oficial |
 | Presidencias 2026-2030 | — | **[VERIFICAR]**: ninguna fuente consultada las identifica de forma confirmable |
-| Integrantes de cada comisión | — | **[VERIFICAR]** |
+| Integrantes de cada comisión | Enlazados uno por uno; no transcritos aquí | Se consultan en el sitio |
 
-`camara.cl` responde 403 a todo acceso automatizado, así que la nómina de la Cámara no se pudo
-tomar de su sitio oficial. **Antes de usar este documento ante una autoridad, contrastar la
-tabla de la Cámara contra camara.cl abierto en un navegador**, y completar presidencias e
-integrantes. Las fuentes secundarias sobre el reglamento de la Cámara se contradicen entre sí
-(27, 28 y 19 comisiones, de versiones distintas), motivo de más para verificar.
+`camara.cl` está detrás de Cloudflare y responde 403 a todo acceso automatizado, así que el
+listado hubo que obtenerlo desde el navegador y no por consulta directa. Eso tiene una
+consecuencia práctica: **este documento no se puede actualizar solo**. Cada vez que cambie la
+integración de las comisiones hay que volver a abrir el sitio a mano.
 
-El total de 27 comisiones en cada cámara es coincidencia, no simetría: las nóminas son
-distintas y esa diferencia importa, como se explica más abajo.
+El total de 27 comisiones temáticas en cada cámara es coincidencia, no simetría: las nóminas son
+distintas y esa diferencia importa, como se explica más abajo. Además, el listado oficial de la
+Cámara tiene 34 entradas: a las 27 temáticas suma la Comisión de Control del Sistema de
+Inteligencia del Estado, tres subcomisiones (Reglamento, Crimen Organizado y Régimen Interno en
+materia de Comunicaciones), Revisora de Cuentas, Ética y Transparencia, y Régimen Interno y
+Administración. Ninguna de esas siete legisla sobre materias territoriales.
 
 ## Cámara de Diputadas y Diputados, período 2026-2030
 
-27 comisiones permanentes. Constitución y Hacienda sesionan dos veces por semana; el resto,
-una. La columna de atingencia es criterio propio, no oficial.
+27 comisiones temáticas, de 13 diputadas y diputados cada una. Constitución y Hacienda sesionan
+dos veces por semana; el resto, una. El número y el nombre son los del listado oficial; la
+columna de atingencia es criterio propio. Cada enlace lleva a los integrantes de la comisión.
 
-| Comisión | Sesiona | Atingencia |
-| --- | --- | --- |
-| Vivienda, Desarrollo Urbano y Bienes Nacionales | Miércoles 15:00-17:00 | **Alta** |
-| Medio Ambiente y Recursos Naturales | Miércoles 15:00-17:00 | **Alta** |
-| Recursos Hídricos y Desertificación | Lunes 14:50-16:50 | **Alta** |
-| Obras Públicas, Transportes y Telecomunicaciones | Martes 17:30-19:30 | **Alta** |
-| Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización | Martes 15:00-17:00 | **Alta** |
-| Emergencia, Desastres y Bomberos | Martes 17:30-19:30 | **Alta** |
-| Zonas Extremas y Antártica Chilena | Lunes 14:50-16:50 | **Alta** |
-| Minería y Energía | Miércoles 15:00-17:00 | Media |
-| Agricultura, Silvicultura y Desarrollo Rural | Martes 15:00-17:00 | Media |
-| Pesca, Acuicultura e Intereses Marítimos | Miércoles 15:00-17:00 | Media |
-| Derechos Humanos y Pueblos Originarios | Miércoles 15:00-17:00 | Media |
-| Educación | Martes 15:00-17:00 | Media |
-| Futuro, Ciencias, Tecnología, Conocimiento e Innovación | Lunes 14:50-16:50 | Media |
-| Desarrollo Social, Superación de la Pobreza y Planificación | Lunes 14:50-16:50 | Media |
-| Hacienda | Martes y miércoles 15:00-17:00 | Instrumental |
-| Constitución, Legislación, Justicia y Reglamento | Martes y miércoles 15:00-17:00 | Instrumental |
-| Seguridad Ciudadana | Lunes 14:50-16:50 | Baja |
-| Cultura, Artes y Comunicaciones | Lunes 14:50-16:50 | Baja |
-| Familia | Lunes 14:50-16:50 | Baja |
-| Deportes y Recreación | Martes 15:00-17:00 | Baja |
-| Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana | Martes 15:00-17:00 | Baja |
-| Salud | Martes 17:30-19:30 | Baja |
-| Defensa Nacional | Martes 17:30-19:30 | Baja |
-| Economía, Fomento, Empresas, Consumidores y Turismo | Martes 17:30-19:30 | Baja |
-| Trabajo y Seguridad Social | Martes 17:30-19:30 | Baja |
-| Personas Mayores y Discapacidad | Martes 17:30-19:30 | Baja |
-| Mujeres y Equidad de Género | Miércoles 15:00-17:00 | Baja |
+| N° | Comisión | Sesiona | Atingencia |
+| --- | --- | --- | --- |
+| 14 | [Vivienda, Desarrollo Urbano y Bienes Nacionales](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4899) | Miércoles 15:00-17:00 | **Alta** |
+| 9 | [Medio Ambiente y Recursos Naturales](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4888) | Miércoles 15:00-17:00 | **Alta** |
+| 24 | [Recursos Hídricos y Desertificación](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4909) | Lunes 14:50-16:50 | **Alta** |
+| 7 | [Obras Públicas, Transportes y Telecomunicaciones](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4885) | Martes 17:30-19:30 | **Alta** |
+| 1 | [Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4897) | Martes 15:00-17:00 | **Alta** |
+| 25 | [Emergencia, Desastres y Bomberos](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4912) | Martes 17:30-19:30 | **Alta** |
+| 20 | [Zonas Extremas y Antártica Chilena](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4904) | Lunes 14:50-16:50 | **Alta** |
+| 12 | [Minería y Energía](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4892) | Miércoles 15:00-17:00 | Media |
+| 8 | [Agricultura, Silvicultura y Desarrollo Rural](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4900) | Martes 15:00-17:00 | Media |
+| 18 | [Pesca, Acuicultura e Intereses Marítimos](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4902) | Miércoles 15:00-17:00 | Media |
+| 15 | [Derechos Humanos y Pueblos Originarios](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4887) | Miércoles 15:00-17:00 | Media |
+| 4 | [Educación](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4895) | Martes 15:00-17:00 | Media |
+| 17 | [Futuro, Ciencias, Tecnología, Conocimiento e Innovación](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4886) | Lunes 14:50-16:50 | Media |
+| 23 | [Desarrollo Social, Superación de la Pobreza y Planificación](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4907) | Lunes 14:50-16:50 | Media |
+| 5 | [Hacienda](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4890) | Martes y miércoles 15:00-17:00 | Instrumental |
+| 3 | [Constitución, Legislación, Justicia y Reglamento](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4884) | Martes y miércoles 15:00-17:00 | Instrumental |
+| 21 | [Seguridad Ciudadana](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4903) | Lunes 14:50-16:50 | Baja |
+| 22 | [Cultura, Artes y Comunicaciones](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4905) | Lunes 14:50-16:50 | Baja |
+| 16 | [la Familia](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4898) | Lunes 14:50-16:50 | Baja |
+| 19 | [Deportes y Recreación](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4910) | Martes 15:00-17:00 | Baja |
+| 2 | [Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4889) | Martes 15:00-17:00 | Baja |
+| 10 | [Salud](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4894) | Martes 17:30-19:30 | Baja |
+| 6 | [Defensa Nacional](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4896) | Martes 17:30-19:30 | Baja |
+| 13 | [Economía, Fomento; Micro, Pequeña y Mediana Empresa; Protección de los Consumidores y Turismo](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4893) | Martes 17:30-19:30 | Baja |
+| 11 | [Trabajo y Seguridad Social](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4891) | Martes 17:30-19:30 | Baja |
+| 27 | [Personas Mayores y Discapacidad](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4914) | Martes 17:30-19:30 | Baja |
+| 26 | [Mujeres y Equidad de Género](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4913) | Miércoles 15:00-17:00 | Baja |
 
-Nota sobre los nombres: BioBioChile los abrevia ("Recursos Hídricos", "Futuro, Ciencias y
-Tecnología", "Emergencias", "Gobierno Interior"). Los de esta tabla son los de La Tercera, más
-completos. **[VERIFICAR]** la forma exacta en camara.cl antes de dirigir un oficio.
+Las otras siete entradas del listado oficial, sin atingencia territorial:
+[Control del Sistema de Inteligencia del Estado](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4911) (28),
+[Subcomisión de Reglamento](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4882) (29),
+[Subcomisión de Crimen Organizado](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4883) (30),
+[Revisora de Cuentas](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4908) (31),
+[Ética y Transparencia](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4906) (32),
+[Régimen Interno y Administración](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4901) (33) y
+[Subcomisión de Régimen Interno en materia de Comunicaciones](https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4915) (34).
+
+Dos nombres que la prensa daba mal y el listado oficial corrige: la 13 es "Economía, Fomento;
+Micro, Pequeña y Mediana Empresa; Protección de los Consumidores y Turismo", no "Economía,
+Fomento, Empresas, Consumidores y Turismo"; y la 16 figura como "la Familia". Usar la forma
+oficial al dirigir un oficio.
 
 ## Senado
 
@@ -183,17 +197,23 @@ Reglas de uso, tomadas del plan:
 
 ## Pendientes de verificación
 
-- **[VERIFICAR]** Nómina de la Cámara contra camara.cl: nombres exactos, 27 como total y el
-  artículo del reglamento que las enumera.
+Resuelto el 27 de diciembre de 2026: la nómina de la Cámara, con nombres oficiales, número y
+enlace por comisión. Queda pendiente:
+
 - **[VERIFICAR]** Presidencias de las comisiones de ambas cámaras para 2026-2030.
-- **[VERIFICAR]** Integrantes de las comisiones de atingencia alta, que son a quienes hay que
-  pedir audiencia.
-- **[VERIFICAR]** Si la Cámara mantiene comisiones especiales investigadoras o permanentes
-  creadas después de marzo de 2026.
+- **[VERIFICAR]** Enlace propio de cada comisión del Senado. Por ahora solo está el índice
+  general, porque senado.cl también bloquea el acceso automatizado y habría que abrirlo a mano,
+  igual que se hizo con camara.cl.
+- **[VERIFICAR]** Integrantes de las comisiones de atingencia alta. Están enlazados, pero no
+  transcritos: hay que entrar y anotar a quién se le pide audiencia.
+- **[VERIFICAR]** Si la Cámara mantiene comisiones especiales investigadoras vigentes.
 - **[VERIFICAR]** Correos y vías de contacto de cada secretaría de comisión.
 
 ## Fuentes
 
+- Listado oficial de comisiones legislativas de la Cámara de Diputadas y Diputados, consultado
+  el 27 de diciembre de 2026 desde el navegador, porque el sitio bloquea el acceso automatizado:
+  <https://www.camara.cl/legislacion/comisiones/comisiones_permanentes.aspx>
 - Reglamento del Senado, texto con modificaciones hasta el 18 de marzo de 2025:
   <https://cdn.senado.cl/portal-senado-produccion/s3fs-public/2025-05/reglamento-del-senado-18032025.pdf>
 - La Tercera, 17 de marzo de 2026, primera sesión del período y horarios de comisiones:

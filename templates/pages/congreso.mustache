@@ -48,7 +48,8 @@
             main{padding:1.5rem}
             .asim-grid{grid-template-columns:1fr}
             .cong-tabla{font-size:.78rem}
-            .cong-tabla th:nth-child(3),.cong-tabla td:nth-child(3){display:none}
+            .cong-tabla .com-num{display:none}
+            .cong-tabla .com-hora{white-space:normal}
         }
     </style>
 </head>
@@ -73,15 +74,15 @@
     <p style="color:var(--muted);max-width:780px;margin-bottom:2.4rem">
         Una comisión es atingente a la profesión cuando legisla sobre la decisión de qué pasa en
         qué lugar: uso de suelo, delimitación, riesgo, agua, borde costero, escala regional y los
-        instrumentos que fijan todo lo anterior. Cada cámara tiene 27 comisiones permanentes, pero
-        las nóminas no son equivalentes.
+        instrumentos que fijan todo lo anterior. Cada cámara tiene 27 comisiones temáticas, pero las
+        nóminas no son equivalentes y en varios temas no hay comisión espejo.
     </p>
 
     <!-- CÁMARA DE DIPUTADAS Y DIPUTADOS -->
     <section class="cong-section" id="diputados">
         <div class="inst-tag">Primera cámara</div>
         <h2>Cámara de Diputadas y Diputados</h2>
-        <p>27 comisiones permanentes del período 2026-2030. Constitución y Hacienda sesionan dos veces por semana; el resto, una.</p>
+        <p>Las 27 comisiones temáticas del período 2026-2030, de 13 diputadas y diputados cada una. Constitución y Hacienda sesionan dos veces por semana; el resto, una. El nombre de cada comisión lleva a sus integrantes en el sitio oficial.</p>
 
         <a class="cong-oficial" href="https://www.camara.cl/legislacion/comisiones/citaciones_todas.aspx" target="_blank" rel="noopener">
             <i class="fas fa-calendar-days"></i> Ver las citaciones de todas las comisiones en camara.cl
@@ -94,45 +95,51 @@
         </div>
 
         <table class="cong-tabla">
-            <thead><tr><th>Comisión</th><th>Atingencia</th><th>Sesiona</th></tr></thead>
+            <thead><tr><th>Comisión</th><th>Atingencia</th><th class="com-num">N°</th><th>Sesiona</th></tr></thead>
             <tbody>
-                <tr><td class="com-nombre">Vivienda, Desarrollo Urbano y Bienes Nacionales</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/resultados.aspx?prmID=3305" target="_blank" rel="noopener">Medio Ambiente y Recursos Naturales</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Recursos Hídricos y Desertificación</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Obras Públicas, Transportes y Telecomunicaciones</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Emergencia, Desastres y Bomberos</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Zonas Extremas y Antártica Chilena</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Minería y Energía</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Agricultura, Silvicultura y Desarrollo Rural</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Pesca, Acuicultura e Intereses Marítimos</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Derechos Humanos y Pueblos Originarios</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Educación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Futuro, Ciencias, Tecnología, Conocimiento e Innovación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Desarrollo Social, Superación de la Pobreza y Planificación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Hacienda</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Constitución, Legislación, Justicia y Reglamento</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Seguridad Ciudadana</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Cultura, Artes y Comunicaciones</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Familia</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
-                <tr><td class="com-nombre">Deportes y Recreación</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
-                <tr><td class="com-nombre">Salud</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Defensa Nacional</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Economía, Fomento, Empresas, Consumidores y Turismo</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Trabajo y Seguridad Social</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Personas Mayores y Discapacidad</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
-                <tr><td class="com-nombre">Mujeres y Equidad de Género</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4899" target="_blank" rel="noopener">Vivienda, Desarrollo Urbano y Bienes Nacionales</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">14</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4888" target="_blank" rel="noopener">Medio Ambiente y Recursos Naturales</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">9</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4909" target="_blank" rel="noopener">Recursos Hídricos y Desertificación</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">24</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4885" target="_blank" rel="noopener">Obras Públicas, Transportes y Telecomunicaciones</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">7</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4897" target="_blank" rel="noopener">Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">1</td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4912" target="_blank" rel="noopener">Emergencia, Desastres y Bomberos</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">25</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4904" target="_blank" rel="noopener">Zonas Extremas y Antártica Chilena</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">20</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4892" target="_blank" rel="noopener">Minería y Energía</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">12</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4900" target="_blank" rel="noopener">Agricultura, Silvicultura y Desarrollo Rural</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">8</td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4902" target="_blank" rel="noopener">Pesca, Acuicultura e Intereses Marítimos</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">18</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4887" target="_blank" rel="noopener">Derechos Humanos y Pueblos Originarios</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">15</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4895" target="_blank" rel="noopener">Educación</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">4</td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4886" target="_blank" rel="noopener">Futuro, Ciencias, Tecnología, Conocimiento e Innovación</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">17</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4907" target="_blank" rel="noopener">Desarrollo Social, Superación de la Pobreza y Planificación</a></td><td><span class="chip chip-media">Media</span></td><td class="com-num">23</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4890" target="_blank" rel="noopener">Hacienda</a></td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-num">5</td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4884" target="_blank" rel="noopener">Constitución, Legislación, Justicia y Reglamento</a></td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-num">3</td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4903" target="_blank" rel="noopener">Seguridad Ciudadana</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">21</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4905" target="_blank" rel="noopener">Cultura, Artes y Comunicaciones</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">22</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4898" target="_blank" rel="noopener">la Familia</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">16</td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4910" target="_blank" rel="noopener">Deportes y Recreación</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">19</td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4889" target="_blank" rel="noopener">Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">2</td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4894" target="_blank" rel="noopener">Salud</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">10</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4896" target="_blank" rel="noopener">Defensa Nacional</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">6</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4893" target="_blank" rel="noopener">Economía, Fomento; Micro, Pequeña y Mediana Empresa; Protección de los Consumidores y Turismo</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">13</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4891" target="_blank" rel="noopener">Trabajo y Seguridad Social</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">11</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4914" target="_blank" rel="noopener">Personas Mayores y Discapacidad</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">27</td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4913" target="_blank" rel="noopener">Mujeres y Equidad de Género</a></td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">26</td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
             </tbody>
         </table>
 
+        <p style="color:var(--muted);font-size:.84rem;margin-top:1.6rem">
+            El listado oficial incluye además la Comisión de Control del Sistema de Inteligencia del
+            Estado (28), las subcomisiones de Reglamento (29), de Crimen Organizado (30) y de
+            Régimen Interno en materia de Comunicaciones (34), y las comisiones Revisora de Cuentas
+            (31), de <a href="https://www.camara.cl/legislacion/comisiones/integrantes.aspx?prmID=4906" target="_blank" rel="noopener">Ética y Transparencia</a> (32) y de Régimen Interno y
+            Administración (33). Ninguna legisla sobre materias territoriales.
+        </p>
+
         <div class="note-box" style="margin-top:1.6rem">
-            <strong>Sobre los enlaces:</strong> en camara.cl cada comisión tiene una página propia
-            identificada por un número, no por su nombre. Está enlazada la de Medio Ambiente y
-            Recursos Naturales, única verificada hasta ahora; las demás se agregan a medida que se
-            confirme el número de cada una. Mientras tanto, el botón de citaciones de arriba lleva
-            a la agenda de todas. Los nombres y horarios provienen de prensa del 17 de marzo de
-            2026 y están pendientes de contraste contra el sitio oficial.
+            <strong>Qué está verificado:</strong> los nombres, el número y el enlace de cada comisión
+            salen del listado oficial de camara.cl, y cada nombre lleva al detalle de sus
+            integrantes. Los horarios de sesión provienen de prensa del 17 de marzo de 2026, no del
+            sitio oficial. Las presidencias del período 2026-2030 todavía no están confirmadas.
         </div>
     </section>
 
@@ -147,7 +154,7 @@
         </a>
 
         <table class="cong-tabla">
-            <thead><tr><th>Comisión</th><th>Atingencia</th><th>N°</th></tr></thead>
+            <thead><tr><th>Comisión</th><th>Atingencia</th><th class="com-num">N°</th></tr></thead>
             <tbody>
                 <tr><td class="com-nombre">De Vivienda y Urbanismo</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">14ª</td></tr>
                 <tr><td class="com-nombre">De Medio Ambiente, Cambio Climático y Bienes Nacionales</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">10ª</td></tr>
