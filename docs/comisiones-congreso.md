@@ -13,15 +13,17 @@ regional y los instrumentos que fijan todo lo anterior.
 | Dato | Fuente | Confianza |
 | --- | --- | --- |
 | Comisiones del Senado | Reglamento del Senado, artículo 27, última modificación aprobada en sesión 4ª del 18 de marzo de 2025 | Alta: texto oficial |
+| Comisiones del Senado, número y enlace | Listado oficial de comisiones de senado.cl, pestaña Permanentes, consultado el 27 de diciembre de 2026 | Alta: fuente oficial |
 | Comisiones de la Cámara, nombre, número y enlace | Listado oficial de comisiones legislativas de camara.cl, consultado el 27 de diciembre de 2026 | Alta: fuente oficial |
 | Día y hora de sesión en la Cámara | Prensa del 17 de marzo de 2026 (La Tercera y BioBioChile), coincidentes entre sí | Media: no es fuente oficial |
 | Presidencias 2026-2030 | — | **[VERIFICAR]**: ninguna fuente consultada las identifica de forma confirmable |
 | Integrantes de cada comisión | Enlazados uno por uno; no transcritos aquí | Se consultan en el sitio |
 
-`camara.cl` está detrás de Cloudflare y responde 403 a todo acceso automatizado, así que el
-listado hubo que obtenerlo desde el navegador y no por consulta directa. Eso tiene una
-consecuencia práctica: **este documento no se puede actualizar solo**. Cada vez que cambie la
-integración de las comisiones hay que volver a abrir el sitio a mano.
+Los dos sitios bloquean el acceso automatizado: `camara.cl` está detrás de Cloudflare y
+`senado.cl` responde 403. Los dos listados hubo que obtenerlos desde el navegador y no por
+consulta directa. Eso tiene una consecuencia práctica: **este documento no se puede actualizar
+solo**. Cada vez que cambie la integración de las comisiones hay que volver a abrir los sitios a
+mano.
 
 El total de 27 comisiones temáticas en cada cámara es coincidencia, no simetría: las nóminas son
 distintas y esa diferencia importa, como se explica más abajo. Además, el listado oficial de la
@@ -83,37 +85,54 @@ oficial al dirigir un oficio.
 ## Senado
 
 27 comisiones permanentes según el artículo 27 del Reglamento, de cinco senadores cada una
-(artículo 29). Cada senador debe pertenecer al menos a una (artículo 30).
+(artículo 29). Cada senador debe pertenecer al menos a una (artículo 30). El número es el orden
+del artículo 27 y el enlace lleva a la ficha de la comisión en senado.cl; la columna de
+atingencia es criterio propio.
 
 | N° | Comisión | Atingencia |
 | --- | --- | --- |
-| 14ª | De Vivienda y Urbanismo | **Alta** |
-| 10ª | De Medio Ambiente, Cambio Climático y Bienes Nacionales | **Alta** |
-| 23ª | De Recursos Hídricos, Desertificación y Sequía | **Alta** |
-| 8ª | De Obras Públicas | **Alta** |
-| 1ª | De Gobierno, Descentralización y Regionalización | **Alta** |
-| 13ª | De Minería y Energía | Media |
-| 9ª | De Agricultura | Media |
-| 17ª | De Intereses Marítimos, Pesca y Acuicultura | Media |
-| 15ª | De Transportes y Telecomunicaciones | Media |
-| 6ª | De Educación | Media |
-| 21ª | De Desafíos del Futuro, Ciencia, Tecnología e Innovación | Media |
-| 16ª | De Derechos Humanos, Nacionalidad y Ciudadanía | Media |
-| 22ª | De Seguridad Pública | Media |
-| 5ª | De Hacienda | Instrumental |
-| 3ª | De Constitución, Legislación, Justicia y Reglamento | Instrumental |
-| 2ª | De Relaciones Exteriores | Baja |
-| 4ª | De Economía | Baja |
-| 7ª | De Defensa Nacional | Baja |
-| 11ª | De Trabajo y Previsión Social | Baja |
-| 12ª | De Salud | Baja |
-| 18ª | De Régimen Interior | Baja |
-| 19ª | Revisora de Cuentas | Baja |
-| 20ª | De Ética y Transparencia del Senado | Baja |
-| 24ª | De la Mujer y Equidad de Género | Baja |
-| 25ª | Del Adulto Mayor y Discapacidad | Baja |
-| 26ª | De Cultura, Patrimonio, Artes, Deportes y Recreación | Baja |
-| 27ª | De Familia, Infancia y Adolescencia | Baja |
+| 14ª | [De Vivienda y Urbanismo](https://www.senado.cl/actividad-legislativa/comisiones/197) | **Alta** |
+| 10ª | [De Medio Ambiente, Cambio Climático y Bienes Nacionales](https://www.senado.cl/actividad-legislativa/comisiones/193) | **Alta** |
+| 23ª | [De Recursos Hídricos, Desertificación y Sequía](https://www.senado.cl/actividad-legislativa/comisiones/1009) | **Alta** |
+| 8ª | [De Obras Públicas](https://www.senado.cl/actividad-legislativa/comisiones/191) | **Alta** |
+| 1ª | [De Gobierno, Descentralización y Regionalización](https://www.senado.cl/actividad-legislativa/comisiones/185) | **Alta** |
+| 13ª | [De Minería y Energía](https://www.senado.cl/actividad-legislativa/comisiones/196) | Media |
+| 9ª | [De Agricultura](https://www.senado.cl/actividad-legislativa/comisiones/192) | Media |
+| 17ª | [De Intereses Marítimos, Pesca y Acuicultura](https://www.senado.cl/actividad-legislativa/comisiones/200) | Media |
+| 15ª | [De Transportes y Telecomunicaciones](https://www.senado.cl/actividad-legislativa/comisiones/198) | Media |
+| 6ª | [De Educación](https://www.senado.cl/actividad-legislativa/comisiones/189) | Media |
+| 21ª | [De Desafíos del Futuro, Ciencia, Tecnología e Innovación](https://www.senado.cl/actividad-legislativa/comisiones/941) | Media |
+| 16ª | [De Derechos Humanos, Nacionalidad y Ciudadanía](https://www.senado.cl/actividad-legislativa/comisiones/199) | Media |
+| 22ª | [De Seguridad Pública](https://www.senado.cl/actividad-legislativa/comisiones/615) | Media |
+| 5ª | [De Hacienda](https://www.senado.cl/actividad-legislativa/comisiones/188) | Instrumental |
+| 3ª | [De Constitución, Legislación, Justicia y Reglamento](https://www.senado.cl/actividad-legislativa/comisiones/186) | Instrumental |
+| 2ª | [De Relaciones Exteriores](https://www.senado.cl/actividad-legislativa/comisiones/221) | Baja |
+| 4ª | [De Economía](https://www.senado.cl/actividad-legislativa/comisiones/187) | Baja |
+| 7ª | [De Defensa Nacional](https://www.senado.cl/actividad-legislativa/comisiones/190) | Baja |
+| 11ª | [De Trabajo y Previsión Social](https://www.senado.cl/actividad-legislativa/comisiones/194) | Baja |
+| 12ª | [De Salud](https://www.senado.cl/actividad-legislativa/comisiones/195) | Baja |
+| 18ª | [De Régimen Interior](https://www.senado.cl/actividad-legislativa/comisiones/201) | Baja |
+| 19ª | [Revisora de Cuentas](https://www.senado.cl/actividad-legislativa/comisiones/202) | Baja |
+| 20ª | [De Ética y Transparencia del Senado](https://www.senado.cl/actividad-legislativa/comisiones/718) | Baja |
+| 24ª | [De la Mujer y Equidad de Género](https://www.senado.cl/actividad-legislativa/comisiones/1126) | Baja |
+| 25ª | [Del Adulto Mayor y Discapacidad](https://www.senado.cl/actividad-legislativa/comisiones/1133) | Baja |
+| 26ª | [De Cultura, Patrimonio, Artes, Deportes y Recreación](https://www.senado.cl/actividad-legislativa/comisiones/1324) | Baja |
+| 27ª | [De Familia, Infancia y Adolescencia](https://www.senado.cl/actividad-legislativa/comisiones/1323) | Baja |
+
+Tres cosas que el listado oficial muestra y el Reglamento no:
+
+- La pestaña Permanentes trae **28 entradas**, no 27: suma la
+  [Comisión Especial Mixta de Presupuestos](https://www.senado.cl/actividad-legislativa/comisiones/367),
+  que es bicameral y no figura entre las permanentes del artículo 27. Bajo ella cuelgan cinco
+  subcomisiones mixtas, en la pestaña Presupuesto, que son la vía real para incidir en la Ley de
+  Presupuestos.
+- El texto de esa misma página afirma que "actualmente existen 24 Comisiones legislativas
+  permanentes", mientras su propio listado muestra 28. La contradicción es de la fuente oficial,
+  no de este documento; al citar el número conviene decir "las comisiones permanentes" sin cifra,
+  o citar el artículo 27.
+- En la pestaña Especiales existe la
+  [Comisión Especial de Zonas Extremas y Territorios Especiales](https://www.senado.cl/actividad-legislativa/comisiones/899),
+  que no es permanente pero sí es el interlocutor del Senado para esa materia.
 
 Dos reglas del artículo 27 que conviene tener presentes al momento de pedir audiencia: los
 asuntos se reparten "atendiendo a la especialidad de la materia que tratan", y la Comisión de
@@ -131,8 +150,10 @@ equivalente. Las asimetrías que importan:
   materia cae en Gobierno, Descentralización y Regionalización o en Seguridad Pública según
   cómo se encuadre el proyecto. Es la asimetría más relevante para el Colegio, porque la
   gestión del riesgo es campo laboral directo.
-- **Zonas extremas.** La Cámara tiene Zonas Extremas y Antártica Chilena. El Senado no tiene
-  equivalente; la escala regional se ve en Gobierno, Descentralización y Regionalización.
+- **Zonas extremas.** La Cámara tiene Zonas Extremas y Antártica Chilena, permanente. El Senado
+  no tiene una permanente, pero sí la Comisión Especial de Zonas Extremas y Territorios
+  Especiales, que es el interlocutor para esa materia; en lo legislativo, la escala regional se
+  ve en Gobierno, Descentralización y Regionalización.
 - **Bienes nacionales.** En la Cámara va con Vivienda y Desarrollo Urbano; en el Senado, con
   Medio Ambiente y Cambio Climático. Un proyecto sobre terrenos fiscales cambia de mundo al
   pasar de una cámara a la otra, y hay que preparar dos encuadres distintos del mismo informe.
@@ -197,13 +218,10 @@ Reglas de uso, tomadas del plan:
 
 ## Pendientes de verificación
 
-Resuelto el 27 de diciembre de 2026: la nómina de la Cámara, con nombres oficiales, número y
-enlace por comisión. Queda pendiente:
+Resuelto el 27 de diciembre de 2026: la nómina de las dos cámaras, con nombres oficiales, número
+y enlace por comisión. Queda pendiente:
 
 - **[VERIFICAR]** Presidencias de las comisiones de ambas cámaras para 2026-2030.
-- **[VERIFICAR]** Enlace propio de cada comisión del Senado. Por ahora solo está el índice
-  general, porque senado.cl también bloquea el acceso automatizado y habría que abrirlo a mano,
-  igual que se hizo con camara.cl.
 - **[VERIFICAR]** Integrantes de las comisiones de atingencia alta. Están enlazados, pero no
   transcritos: hay que entrar y anotar a quién se le pide audiencia.
 - **[VERIFICAR]** Si la Cámara mantiene comisiones especiales investigadoras vigentes.
@@ -214,6 +232,9 @@ enlace por comisión. Queda pendiente:
 - Listado oficial de comisiones legislativas de la Cámara de Diputadas y Diputados, consultado
   el 27 de diciembre de 2026 desde el navegador, porque el sitio bloquea el acceso automatizado:
   <https://www.camara.cl/legislacion/comisiones/comisiones_permanentes.aspx>
+- Listado oficial de comisiones del Senado, consultado el 27 de diciembre de 2026 desde el
+  navegador, por el mismo motivo:
+  <https://www.senado.cl/actividad-legislativa/comisiones>
 - Reglamento del Senado, texto con modificaciones hasta el 18 de marzo de 2025:
   <https://cdn.senado.cl/portal-senado-produccion/s3fs-public/2025-05/reglamento-del-senado-18032025.pdf>
 - La Tercera, 17 de marzo de 2026, primera sesión del período y horarios de comisiones:
