@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta name="description" content="Comisiones del Congreso Nacional atingentes a la geografía: dónde se tramita cada tema territorial en la Cámara de Diputadas y Diputados y en el Senado.">
+    <meta name="description" content="Qué hace cada cámara del Congreso Nacional, las comisiones atingentes a la geografía en cada una, y una minuta tipo para presentarse ante ellas.">
     <title>Congreso | Colegio de Geógrafas y Geógrafos de Chile</title>
 
     {{> head-shared}}
@@ -44,7 +44,42 @@
         .asim-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.9rem;margin-bottom:.4rem;color:var(--gold)}
         .asim-card span{font-size:.82rem;color:var(--muted);line-height:1.55}
 
+
+        .camaras-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin:1.8rem 0 2.4rem}
+        .camara-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.6rem 1.7rem}
+        .camara-card .cam-icono{font-size:1.5rem;color:var(--gold);margin-bottom:.7rem}
+        .camara-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.1rem}
+        .cam-apodo{display:block;font-size:.75rem;color:var(--muted);margin-bottom:1.1rem}
+        .cam-datos{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+        .cam-dato{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:.3rem .75rem;font-size:.73rem;color:var(--muted);white-space:nowrap}
+        .cam-dato b{color:var(--text);font-weight:600}
+        .cam-sub{font-family:'Space Grotesk',sans-serif;font-size:.71rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:600;margin:1.1rem 0 .6rem}
+        .cam-sub.cam-sub-no{color:var(--muted)}
+        .cam-lista{list-style:none;margin:0;padding:0}
+        .cam-lista li{position:relative;padding-left:1.6rem;margin-bottom:.55rem;font-size:.82rem;color:var(--muted);line-height:1.55}
+        .cam-lista li i{position:absolute;left:0;top:.3rem;font-size:.78rem;color:var(--gold)}
+        .cam-lista li.cam-no i{color:var(--muted);opacity:.65}
+
+        .flujo{display:flex;align-items:stretch;gap:.35rem;margin:1.8rem 0 1.2rem}
+        .flujo-paso{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem .9rem;text-align:center}
+        .flujo-paso.flujo-clave{border-color:var(--gold);background:var(--gold-dim)}
+        .flujo-n{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-size:.73rem;font-weight:700;margin-bottom:.55rem}
+        .flujo-paso strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.79rem;margin-bottom:.35rem;line-height:1.3}
+        .flujo-paso span{display:block;font-size:.73rem;color:var(--muted);line-height:1.5}
+        .flujo-flecha{display:flex;align-items:center;color:var(--gold);opacity:.45;font-size:.78rem}
+
+        .minuta-caja{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:1.6rem 0}
+        .minuta-barra{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--border);background:var(--bg3)}
+        .minuta-barra span{font-family:'Space Grotesk',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+        .minuta-copiar{display:inline-flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--border);color:var(--gold);border-radius:20px;padding:.4rem .9rem;font-family:inherit;font-size:.76rem;cursor:pointer;transition:all .25s}
+        .minuta-copiar:hover{border-color:var(--gold)}
+        .minuta-tpl{margin:0;padding:1.4rem;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.76rem;line-height:1.75;color:var(--text);white-space:pre-wrap;overflow-x:auto}
+        .minuta-tpl b{color:var(--gold);font-weight:600}
         @media(max-width:820px){
+            .camaras-grid{grid-template-columns:1fr}
+            .flujo{flex-direction:column}
+            .flujo-flecha{justify-content:center;transform:rotate(90deg)}
+            .minuta-tpl{font-size:.7rem}
             main{padding:1.5rem}
             .asim-grid{grid-template-columns:1fr}
             .cong-tabla{font-size:.78rem}
@@ -65,10 +100,12 @@
 
 <main>
     <div class="cong-tabs">
-        <a href="#diputados">Cámara de Diputadas y Diputados</a>
-        <a href="#senado">Senado</a>
+        <a href="#como-funciona">Qué hace cada cámara</a>
+        <a href="#diputados">Comisiones de la Cámara</a>
+        <a href="#senado">Comisiones del Senado</a>
         <a href="#asimetrias">Dónde no calzan</a>
         <a href="#temas">Temas a seguir</a>
+        <a href="#minuta">Minuta tipo</a>
     </div>
 
     <p style="color:var(--muted);max-width:780px;margin-bottom:2.4rem">
@@ -77,6 +114,120 @@
         instrumentos que fijan todo lo anterior. Cada cámara tiene 27 comisiones temáticas, pero las
         nóminas no son equivalentes y en varios temas no hay comisión espejo.
     </p>
+
+    <!-- CÓMO FUNCIONA EL CONGRESO -->
+    <section class="cong-section" id="como-funciona">
+        <div class="inst-tag">Lo básico, para no perder la reunión</div>
+        <h2>Qué es cada cámara y qué puede hacer</h2>
+        <p>A las dos se les dice cámara baja y cámara alta, pero la Constitución no las llama así: los nombres vienen de la tradición comparada y acá confunden más de lo que explican. Para que algo sea ley, las dos tienen que aprobarlo. Ninguna está por sobre la otra. Lo que sí cambia es el tamaño, el plazo del cargo y lo que cada una puede hacer por su cuenta.</p>
+
+        <div class="camaras-grid">
+            <div class="camara-card">
+                <div class="cam-icono"><i class="fas fa-users-line"></i></div>
+                <h3>Cámara de Diputadas y Diputados</h3>
+                <span class="cam-apodo">La que llaman cámara baja</span>
+
+                <div class="cam-datos">
+                    <span class="cam-dato"><b>155</b> integrantes</span>
+                    <span class="cam-dato"><b>28</b> distritos</span>
+                    <span class="cam-dato"><b>4</b> años</span>
+                    <span class="cam-dato">se renueva <b>entera</b></span>
+                </div>
+
+                <div class="cam-sub">Solo ella puede</div>
+                <ul class="cam-lista">
+                    <li><i class="fas fa-magnifying-glass"></i> Fiscalizar los actos del Gobierno: pedir antecedentes, citar a ministros y adoptar acuerdos.</li>
+                    <li><i class="fas fa-folder-open"></i> Crear comisiones especiales investigadoras, con dos quintos de los diputados en ejercicio.</li>
+                    <li><i class="fas fa-scale-balanced"></i> Declarar si ha lugar o no una acusación constitucional. Acusa ella; juzga el Senado.</li>
+                </ul>
+
+                <div class="cam-sub">Acá empiezan por obligación</div>
+                <ul class="cam-lista">
+                    <li><i class="fas fa-coins"></i> Los proyectos sobre tributos, sobre los presupuestos de la Administración Pública y sobre reclutamiento.</li>
+                </ul>
+            </div>
+
+            <div class="camara-card">
+                <div class="cam-icono"><i class="fas fa-landmark-dome"></i></div>
+                <h3>Senado</h3>
+                <span class="cam-apodo">La que llaman cámara alta</span>
+
+                <div class="cam-datos">
+                    <span class="cam-dato"><b>50</b> integrantes</span>
+                    <span class="cam-dato"><b>16</b> circunscripciones</span>
+                    <span class="cam-dato"><b>8</b> años</span>
+                    <span class="cam-dato">se renueva <b>por mitades</b></span>
+                </div>
+
+                <div class="cam-sub">Solo él puede</div>
+                <ul class="cam-lista">
+                    <li><i class="fas fa-gavel"></i> Resolver como jurado la acusación que aprueba la Cámara, y destituir al acusado.</li>
+                    <li><i class="fas fa-user-check"></i> Dar o negar su acuerdo a nombramientos del Presidente, entre ellos los de la Corte Suprema y la Contraloría.</li>
+                    <li><i class="fas fa-id-card"></i> Rehabilitar la ciudadanía y resolver contiendas de competencia entre autoridades y tribunales superiores.</li>
+                </ul>
+
+                <div class="cam-sub cam-sub-no">No puede</div>
+                <ul class="cam-lista">
+                    <li class="cam-no"><i class="fas fa-ban"></i> Fiscalizar los actos del Gobierno. Es una prohibición expresa, y alcanza a sus comisiones: al Senado se le lleva un argumento legislativo, no una denuncia de gestión.</li>
+                </ul>
+
+                <div class="cam-sub">Acá empiezan por obligación</div>
+                <ul class="cam-lista">
+                    <li><i class="fas fa-file-signature"></i> Los proyectos sobre amnistía y sobre indultos generales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.3rem">Cómo se hace una ley, y dónde entra el Colegio</h3>
+        <p style="margin-bottom:0">El recorrido completo, en cinco pasos. El paso 2 y el 3 son el mismo trámite en cada cámara, y son los únicos donde un gremio tiene cómo entrar.</p>
+
+        <div class="flujo">
+            <div class="flujo-paso">
+                <div class="flujo-n">1</div>
+                <strong>Ingreso</strong>
+                <span>Mensaje, si lo firma el Presidente, o moción, si lo firman parlamentarios. Todo lo que implique gasto solo puede iniciarlo el Presidente.</span>
+            </div>
+            <div class="flujo-flecha"><i class="fas fa-chevron-right"></i></div>
+            <div class="flujo-paso flujo-clave">
+                <div class="flujo-n">2</div>
+                <strong>Cámara de origen</strong>
+                <span>Primero la comisión temática, después la Sala. La comisión es donde se escucha a los invitados: acá se entrega la minuta.</span>
+            </div>
+            <div class="flujo-flecha"><i class="fas fa-chevron-right"></i></div>
+            <div class="flujo-paso flujo-clave">
+                <div class="flujo-n">3</div>
+                <strong>Cámara revisora</strong>
+                <span>Lo mismo en la otra cámara. Otra comisión, con otro nombre y otro encuadre del mismo tema: segunda oportunidad, no repetición.</span>
+            </div>
+            <div class="flujo-flecha"><i class="fas fa-chevron-right"></i></div>
+            <div class="flujo-paso">
+                <div class="flujo-n">4</div>
+                <strong>Comisión mixta</strong>
+                <span>Solo si las dos cámaras no coinciden. Busca un texto común con integrantes de ambas.</span>
+            </div>
+            <div class="flujo-flecha"><i class="fas fa-chevron-right"></i></div>
+            <div class="flujo-paso">
+                <div class="flujo-n">5</div>
+                <strong>Presidente</strong>
+                <span>Promulga, o devuelve el proyecto con observaciones. Publicado en el Diario Oficial, es ley.</span>
+            </div>
+        </div>
+
+        <div class="note-box" style="margin-top:1.6rem">
+            <strong>Quién va primero no siempre se elige:</strong> la regla general es que un proyecto
+            puede entrar por cualquiera de las dos cámaras, pero hay materias con cámara de origen
+            fija. Tributos, presupuestos de la Administración Pública y reclutamiento parten
+            obligatoriamente en la Cámara; amnistía e indultos generales, en el Senado. Para el
+            Colegio eso significa que en los proyectos con plata de por medio la primera puerta
+            siempre es la Cámara, y que el Senado llega después, con el texto ya armado.
+        </div>
+
+        <div class="note-box" style="margin-top:1.2rem">
+            <strong>Las comisiones no son del mismo tamaño:</strong> las de la Cámara tienen 13
+            integrantes y las del Senado, 5. Convencer a una comisión del Senado es convencer a tres
+            personas; en la Cámara, a siete. Son dos trabajos distintos y conviene no tratarlos igual.
+        </div>
+    </section>
 
     <!-- CÁMARA DE DIPUTADAS Y DIPUTADOS -->
     <section class="cong-section" id="diputados">
@@ -254,10 +405,83 @@
         </div>
 
         <div class="note-box" style="margin-top:1.8rem">
-            <strong>Cómo se interviene:</strong> nunca se opina sin informe técnico firmado, de
-            máximo 3 páginas y con cartografía. La minuta para comisión son 2 páginas: problema,
-            datos y propuesta artículo por artículo. La solicitud de audiencia por Ley de Lobby
-            20.730 se responde en 3 días hábiles y la reunión queda registrada públicamente.
+            <strong>Cómo se interviene:</strong> nunca se opina sin informe técnico firmado y con
+            cartografía. Lo que se entrega en la comisión es una plana: posición, fundamentos con
+            fuente y redacción propuesta artículo por artículo. La estructura completa está más
+            abajo, en <a href="#minuta">Minuta tipo</a>.
+        </div>
+    </section>
+
+    <!-- MINUTA TIPO -->
+    <section class="cong-section" id="minuta">
+        <div class="inst-tag">Plantilla de trabajo</div>
+        <h2>Minuta tipo para una comisión</h2>
+        <p>Lo que se entrega en una comisión es una minuta: una plana, sobre un proyecto concreto, con una posición y una redacción propuesta. No es un informe ni una declaración pública. Esta es la estructura, lista para copiar y rellenar.</p>
+
+        <div class="minuta-caja">
+            <div class="minuta-barra">
+                <span><i class="fas fa-file-lines"></i> Estructura de la minuta</span>
+                <button class="minuta-copiar" type="button" id="copiarMinuta"><i class="fas fa-copy"></i> Copiar</button>
+            </div>
+            <pre class="minuta-tpl" id="textoMinuta"><b>MINUTA TÉCNICA</b>
+
+Para        Comisión de [nombre], [Cámara de Diputadas y Diputados / Senado]
+De          Colegio de Geógrafas y Geógrafos de Chile A.G. — A.G. N°1153
+Fecha       [día] de [mes] de [año]
+Materia     [nombre del proyecto] — Boletín N° [00000-00]
+Contacto    [nombre], [cargo], [correo institucional]
+
+<b>1. POSICIÓN</b>
+   Una sola frase: qué pide el Colegio sobre este proyecto.
+   Ejemplo: "El Colegio respalda el proyecto y propone precisar el artículo 7,
+   que hoy exige cartografía sin decir a qué escala ni quién la valida."
+
+<b>2. POR QUÉ SE PRONUNCIA EL COLEGIO</b>
+   Dos o tres líneas: qué tiene este proyecto que toca el ejercicio de la
+   geografía. Si no se puede responder, no corresponde mandar minuta.
+
+<b>3. FUNDAMENTOS</b>
+   3.1 [Afirmación técnica]. [Norma, dato o estudio que la respalda, con su fuente.]
+   3.2 [Afirmación técnica]. [Fuente.]
+   3.3 [Afirmación técnica]. [Fuente.]
+   Tres como máximo. Lo que no se sabe, se dice que no se sabe.
+
+<b>4. PROPUESTA CONCRETA</b>
+   Artículo [N°]
+   Donde dice:  "[texto actual del proyecto]"
+   Debe decir:  "[texto propuesto]"
+   Por qué:     [una frase]
+
+<b>5. QUÉ SE PIDE A LA COMISIÓN</b>
+   [Ser recibido en audiencia / que se incorpore la indicación del punto 4 /
+   que se oficie a [servicio] para pedir [antecedente]]
+
+<b>6. FIRMA</b>
+   [Nombre], [cargo]
+   Colegio de Geógrafas y Geógrafos de Chile A.G.
+
+Anexos, aparte de esta plana: cartografía, informe técnico, referencias.</pre>
+        </div>
+
+        <div class="note-box">
+            <strong>Las cinco reglas que hacen que la lean:</strong>
+            <ul style="margin:.7rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.86rem;line-height:1.7">
+                <li>Una plana. Lo que no cabe va en anexo, no en letra más chica.</li>
+                <li>Cada dato con su fuente. Un dato sin fuente deja en duda a los otros dos.</li>
+                <li>El Colegio habla por sus socios, no por toda la profesión: la afiliación es voluntaria. Decir lo contrario es falso y cualquiera puede comprobarlo.</li>
+                <li>Si la propuesta conviene al gremio, se dice en la misma minuta. Se nota igual, y esconderlo sale más caro que admitirlo.</li>
+                <li>Firma con nombre, cargo y correo institucional. Sin firma no es una minuta, es un comentario.</li>
+            </ul>
+        </div>
+
+        <div class="note-box" style="margin-top:1.2rem">
+            <strong>Para pedir la audiencia:</strong> la Ley 20.730 establece que la autoridad debe
+            pronunciarse sobre la solicitud dentro de diez días hábiles, y que la resolución que la
+            rechace debe ser fundada. La audiencia concedida queda en el registro público de lobby,
+            lo que conviene al Colegio: deja constancia de que hubo gestión técnica.
+            <strong>[VERIFICAR]</strong> varios servicios publican en sus fichas un plazo de tres
+            días hábiles, que no está en el texto de la ley. Antes de citar un plazo en un documento
+            oficial hay que revisar el reglamento vigente.
         </div>
     </section>
 </main>
@@ -265,6 +489,21 @@
 {{> footer-simple}}
 
 {{> nav-script}}
+
+<script>
+document.getElementById('copiarMinuta').addEventListener('click', async function () {
+    const texto = document.getElementById('textoMinuta').innerText;
+    const original = this.innerHTML;
+    try {
+        await navigator.clipboard.writeText(texto);
+        this.innerHTML = '<i class="fas fa-check"></i> Copiada';
+    } catch (err) {
+        console.error(err);
+        this.innerHTML = '<i class="fas fa-triangle-exclamation"></i> Copia a mano';
+    }
+    setTimeout(() => { this.innerHTML = original; }, 2500);
+});
+</script>
 
 </body>
 </html>

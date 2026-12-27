@@ -5,6 +5,29 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.4.0] - 2026-12-27
+
+### Added
+
+- Sección "Qué es cada cámara y qué puede hacer" en la página Congreso, con una ficha por cámara
+  (integrantes, distritos o circunscripciones, duración y renovación), sus atribuciones exclusivas
+  según los artículos 52 y 53 de la Constitución, y un esquema de cinco pasos de cómo se hace una
+  ley que marca dónde puede entrar un gremio.
+- Minuta tipo para presentarse ante una comisión: la estructura completa en la página, con botón
+  para copiarla, y el documento `docs/minuta-tipo.md` con las reglas para escribirla.
+- `docs/comisiones-congreso.md` gana la sección "Qué hace cada cámara", con la regla de cámara de
+  origen del artículo 65 y lo que eso implica: en todo proyecto con gasto la primera puerta es la
+  Cámara, y un cambio de límites regionales no lo puede iniciar un parlamentario.
+- Dos pestañas nuevas en la página y las dos existentes renombradas, para distinguir la
+  explicación de las nóminas de comisiones.
+
+### Fixed
+
+- La página afirmaba que una solicitud de audiencia por Ley de Lobby 20.730 "se responde en 3 días
+  hábiles". El texto de la ley fija **diez** días hábiles. El plazo de tres días aparece en fichas de
+  trámite de varios servicios, pero no se pudo rastrear a una norma, así que queda marcado como
+  [VERIFICAR] en vez de afirmado.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added
@@ -86,6 +109,7 @@ y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
   publicidad, estudios, afiliación con pago vía MercadoPago, credencial digital con QR y
   guía de uso responsable de IA en el ejercicio profesional.
 
+[1.4.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.2...v1.1.0
