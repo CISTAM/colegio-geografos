@@ -1,6 +1,6 @@
 {
   "name": "colegio-geografos-chile",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Sitio del Colegio de Geógrafas y Geógrafos de Chile A.G.",
   "main": "dev-server.js",

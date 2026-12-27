@@ -1,3 +1,6 @@
+| Atribuciones de cada cámara y cámara de origen | Constitución Política, artículos 47, 49, 52, 53 y 65 | Alta en cuanto a la norma; el texto se leyó en iura.cl, no en el sitio oficial de la BCN |
+| Número de integrantes de cada cámara | 155 diputados: Ley 20.840 y el propio sitio de la Cámara. 50 senadores en 16 circunscripciones: guía de formación cívica de la BCN y prensa posterior a 2018 | Media: la Constitución no fija el número, lo remite a la ley orgánica constitucional |
+| Plazo para responder una solicitud de audiencia por Ley de Lobby | Texto de la Ley 20.730: diez días hábiles | **[VERIFICAR]**: varios servicios publican tres días hábiles en sus fichas de trámite, plazo que no aparece en el texto de la ley |
 # Comisiones del Congreso Nacional atingentes a la geografía
 
 Insumo para el punto 1.4 del [plan de trabajo gremial](plan-gremial-2026.md): saber dónde se
@@ -31,6 +34,74 @@ Cámara tiene 34 entradas: a las 27 temáticas suma la Comisión de Control del 
 Inteligencia del Estado, tres subcomisiones (Reglamento, Crimen Organizado y Régimen Interno en
 materia de Comunicaciones), Revisora de Cuentas, Ética y Transparencia, y Régimen Interno y
 Administración. Ninguna de esas siete legisla sobre materias territoriales.
+
+## Qué hace cada cámara
+
+Esto es lo básico y conviene tenerlo escrito, porque "cámara baja" y "cámara alta" son nombres de
+la tradición comparada, no de la Constitución chilena, y acá confunden: para que algo sea ley las
+dos tienen que aprobarlo. Ninguna está por sobre la otra. Lo que cambia es el tamaño, el plazo del
+cargo y lo que cada una puede hacer por su cuenta.
+
+| | Cámara de Diputadas y Diputados | Senado |
+| --- | --- | --- |
+| Integrantes | 155 | 50 |
+| Se eligen en | 28 distritos | 16 circunscripciones, una por región |
+| Duran | 4 años | 8 años |
+| Se renueva | entera, cada 4 años | por mitades, cada 4 años |
+| Comisiones permanentes | 27 temáticas, de 13 integrantes | 27 permanentes, de 5 integrantes |
+
+**Atribuciones exclusivas de la Cámara** (artículo 52 de la Constitución): fiscalizar los actos
+del Gobierno, que incluye adoptar acuerdos, pedir antecedentes y citar a ministros; crear
+comisiones especiales investigadoras, a petición de a lo menos dos quintos de los diputados en
+ejercicio; y declarar si ha lugar o no a una acusación constitucional.
+
+**Atribuciones exclusivas del Senado** (artículo 53): conocer como jurado de la acusación que
+entable la Cámara; dar o negar su acuerdo a actos del Presidente de la República cuando la
+Constitución o la ley lo exigen, entre ellos ciertos nombramientos; otorgar la rehabilitación de
+la ciudadanía; y resolver contiendas de competencia entre autoridades políticas o administrativas
+y los tribunales superiores de justicia.
+
+**Lo que el Senado no puede hacer**, y es el dato que más cambia cómo se le escribe: el inciso
+final del artículo 53 dispone que el Senado, sus comisiones y sus demás órganos, incluidos los
+comités parlamentarios, no podrán fiscalizar los actos del Gobierno ni de las entidades que de él
+dependan, ni adoptar acuerdos que impliquen fiscalización. Al Senado se le lleva un argumento
+legislativo; una denuncia sobre cómo se está ejecutando un programa va a la Cámara.
+
+### Cámara de origen
+
+La regla general es que un proyecto puede entrar por cualquiera de las dos cámaras, pero el
+artículo 65 fija excepciones:
+
+- **Solo pueden empezar en la Cámara** las leyes sobre tributos de cualquier naturaleza, sobre los
+  presupuestos de la Administración Pública y sobre reclutamiento.
+- **Solo pueden empezar en el Senado** las leyes sobre amnistía y sobre indultos generales.
+
+Además, el mismo artículo reserva al Presidente de la República la iniciativa exclusiva en varias
+materias, entre ellas la alteración de la división política o administrativa del país y todo lo
+que afecte la administración financiera o presupuestaria del Estado. El Congreso solo puede
+aceptar, disminuir o rechazar esas propuestas, no aumentarlas.
+
+Para el Colegio eso significa dos cosas concretas. Primera: en cualquier proyecto que implique
+gasto, la primera puerta es siempre la Cámara, y al Senado se llega con el texto ya armado.
+Segunda: una propuesta de redistritaje o de cambio de límites regionales no la puede iniciar un
+parlamentario, así que la gestión ahí es ante el Ejecutivo, no ante el Congreso.
+
+### Cómo se hace una ley, y dónde se puede entrar
+
+1. **Ingreso.** Mensaje, si lo firma el Presidente, o moción, si lo firman parlamentarios.
+2. **Cámara de origen.** Primero la comisión temática, después la Sala.
+3. **Cámara revisora.** Lo mismo en la otra cámara, con otra comisión y muchas veces otro encuadre
+   del mismo tema.
+4. **Comisión mixta**, solo si las dos cámaras no coinciden, para buscar un texto común.
+5. **Presidente**, que promulga o devuelve el proyecto con observaciones. Publicado en el Diario
+   Oficial, es ley.
+
+Los pasos 2 y 3 son los únicos donde un gremio tiene cómo entrar, y es en la comisión, no en la
+Sala. Por eso la nómina de comisiones de este documento es la herramienta de trabajo y no un dato
+de contexto: son dos oportunidades por proyecto, ante dos comisiones distintas.
+
+Lo que se entrega en esa comisión es una minuta de una plana. La estructura, con las reglas para
+escribirla, está en [`minuta-tipo.md`](minuta-tipo.md).
 
 ## Cámara de Diputadas y Diputados, período 2026-2030
 
@@ -241,3 +312,13 @@ y enlace por comisión. Queda pendiente:
   <https://www.latercera.com/politica/noticia/camara-de-diputados-realiza-primera-sesion-del-2026-establece-horarios-de-sesiones-y-miembros-de-sus-comisiones-permanentes/>
 - BioBioChile, 17 de marzo de 2026, integración de las nuevas comisiones de la Cámara:
   <https://www.biobiochile.cl/noticias/nacional/chile/2026/03/17/ps-acusa-veto-tras-quedar-fuera-de-hacienda-asi-quedaron-las-nuevas-comisiones-de-la-camara.shtml>
+- Constitución Política de la República, artículos 47, 49, 52, 53 y 65, leídos el 27 de diciembre
+  de 2026 en iura.cl, que reproduce el texto de la BCN:
+  <https://iura.cl/cpr/53>. Antes de citar cualquiera de estos artículos en un documento oficial
+  hay que contrastarlo con el texto en LeyChile: <https://www.bcn.cl/leychile>
+- Ley 20.840, que reemplazó el sistema binominal y fijó una Cámara de 155 integrantes:
+  <https://www.bcn.cl/leychile/navegar?idLey=20840>
+- Guía de formación cívica de la Biblioteca del Congreso Nacional sobre las atribuciones de cada
+  cámara: <https://www.bcn.cl/formacioncivica/detalle_guia?h=10221.3%2F45684>
+- Ley 20.730, que regula el lobby y las gestiones que representen intereses particulares:
+  <https://www.bcn.cl/leychile/navegar?idLey=20730>
