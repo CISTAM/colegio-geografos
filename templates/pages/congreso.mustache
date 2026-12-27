@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="description" content="Comisiones del Congreso Nacional atingentes a la geografía: dónde se tramita cada tema territorial en la Cámara de Diputadas y Diputados y en el Senado.">
+    <title>Congreso | Colegio de Geógrafas y Geógrafos de Chile</title>
+
+    {{> head-shared}}
+
+    <style>
+        main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 6rem}
+
+        .cong-tabs{display:flex;gap:.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
+        .cong-tabs a{font-size:.82rem;color:var(--muted);text-decoration:none;padding:.55rem 1.1rem;border-radius:20px;border:1px solid var(--border);transition:all .25s}
+        .cong-tabs a:hover{color:var(--gold);border-color:var(--gold)}
+
+        .cong-section{margin-bottom:4rem;scroll-margin-top:100px}
+        .cong-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin-bottom:.5rem}
+        .cong-section > p{color:var(--muted);margin-bottom:1.4rem;max-width:780px}
+
+        .cong-oficial{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--gold);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:.5rem 1rem;margin-bottom:1.6rem;transition:all .25s}
+        .cong-oficial:hover{border-color:var(--gold)}
+
+        .cong-tabla{width:100%;border-collapse:collapse;font-size:.84rem}
+        .cong-tabla th{text-align:left;font-family:'Space Grotesk',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:.6rem .8rem;border-bottom:1px solid var(--border)}
+        .cong-tabla td{padding:.75rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+        .cong-tabla tr:hover td{background:var(--bg3)}
+        .cong-tabla .com-nombre{font-weight:600}
+        .cong-tabla .com-nombre a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold)}
+        .cong-tabla .com-nombre a:hover{color:var(--gold)}
+        .cong-tabla .com-num{color:var(--muted);font-size:.78rem;white-space:nowrap}
+        .cong-tabla .com-hora{color:var(--muted);white-space:nowrap;font-size:.8rem}
+
+        .chip{display:inline-block;font-size:.68rem;font-family:'Space Grotesk',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:.22rem .6rem;border-radius:12px;border:1px solid var(--border);white-space:nowrap}
+        .chip-alta{color:var(--gold);border-color:var(--gold)}
+        .chip-media{color:var(--teal);border-color:var(--teal)}
+        .chip-inst{color:var(--muted)}
+        .chip-baja{color:var(--muted);opacity:.65}
+
+        .cong-leyenda{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin:1rem 0 1.8rem}
+        .cong-leyenda span{display:flex;align-items:center;gap:.45rem}
+
+        .asim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+        .asim-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem 1.4rem}
+        .asim-card strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.9rem;margin-bottom:.4rem;color:var(--gold)}
+        .asim-card span{font-size:.82rem;color:var(--muted);line-height:1.55}
+
+        @media(max-width:820px){
+            main{padding:1.5rem}
+            .asim-grid{grid-template-columns:1fr}
+            .cong-tabla{font-size:.78rem}
+            .cong-tabla th:nth-child(3),.cong-tabla td:nth-child(3){display:none}
+        }
+    </style>
+</head>
+<body>
+
+{{> nav}}
+
+<div class="page-header">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Congreso</div>
+    <h1>Seguimiento <em>legislativo</em></h1>
+    <p>Dónde se tramita cada tema territorial, en las dos cámaras, para estar atentos y llegar a la comisión correcta.</p>
+</div>
+
+<main>
+    <div class="cong-tabs">
+        <a href="#diputados">Cámara de Diputadas y Diputados</a>
+        <a href="#senado">Senado</a>
+        <a href="#asimetrias">Dónde no calzan</a>
+        <a href="#temas">Temas a seguir</a>
+    </div>
+
+    <p style="color:var(--muted);max-width:780px;margin-bottom:2.4rem">
+        Una comisión es atingente a la profesión cuando legisla sobre la decisión de qué pasa en
+        qué lugar: uso de suelo, delimitación, riesgo, agua, borde costero, escala regional y los
+        instrumentos que fijan todo lo anterior. Cada cámara tiene 27 comisiones permanentes, pero
+        las nóminas no son equivalentes.
+    </p>
+
+    <!-- CÁMARA DE DIPUTADAS Y DIPUTADOS -->
+    <section class="cong-section" id="diputados">
+        <div class="inst-tag">Primera cámara</div>
+        <h2>Cámara de Diputadas y Diputados</h2>
+        <p>27 comisiones permanentes del período 2026-2030. Constitución y Hacienda sesionan dos veces por semana; el resto, una.</p>
+
+        <a class="cong-oficial" href="https://www.camara.cl/legislacion/comisiones/citaciones_todas.aspx" target="_blank" rel="noopener">
+            <i class="fas fa-calendar-days"></i> Ver las citaciones de todas las comisiones en camara.cl
+        </a>
+
+        <div class="cong-leyenda">
+            <span><span class="chip chip-alta">Alta</span> prioridad para el Colegio</span>
+            <span><span class="chip chip-media">Media</span> seguimiento periódico</span>
+            <span><span class="chip chip-inst">Instrumental</span> pasa todo proyecto con gasto</span>
+        </div>
+
+        <table class="cong-tabla">
+            <thead><tr><th>Comisión</th><th>Atingencia</th><th>Sesiona</th></tr></thead>
+            <tbody>
+                <tr><td class="com-nombre">Vivienda, Desarrollo Urbano y Bienes Nacionales</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre"><a href="https://www.camara.cl/legislacion/comisiones/resultados.aspx?prmID=3305" target="_blank" rel="noopener">Medio Ambiente y Recursos Naturales</a></td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Recursos Hídricos y Desertificación</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Obras Públicas, Transportes y Telecomunicaciones</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Emergencia, Desastres y Bomberos</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Zonas Extremas y Antártica Chilena</td><td><span class="chip chip-alta">Alta</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Minería y Energía</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Agricultura, Silvicultura y Desarrollo Rural</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Pesca, Acuicultura e Intereses Marítimos</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Derechos Humanos y Pueblos Originarios</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Educación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Futuro, Ciencias, Tecnología, Conocimiento e Innovación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Desarrollo Social, Superación de la Pobreza y Planificación</td><td><span class="chip chip-media">Media</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Hacienda</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Constitución, Legislación, Justicia y Reglamento</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-hora">Martes y miércoles 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Seguridad Ciudadana</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Cultura, Artes y Comunicaciones</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Familia</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Lunes 14:50-16:50</td></tr>
+                <tr><td class="com-nombre">Deportes y Recreación</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 15:00-17:00</td></tr>
+                <tr><td class="com-nombre">Salud</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Defensa Nacional</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Economía, Fomento, Empresas, Consumidores y Turismo</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Trabajo y Seguridad Social</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Personas Mayores y Discapacidad</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Martes 17:30-19:30</td></tr>
+                <tr><td class="com-nombre">Mujeres y Equidad de Género</td><td><span class="chip chip-baja">Baja</span></td><td class="com-hora">Miércoles 15:00-17:00</td></tr>
+            </tbody>
+        </table>
+
+        <div class="note-box" style="margin-top:1.6rem">
+            <strong>Sobre los enlaces:</strong> en camara.cl cada comisión tiene una página propia
+            identificada por un número, no por su nombre. Está enlazada la de Medio Ambiente y
+            Recursos Naturales, única verificada hasta ahora; las demás se agregan a medida que se
+            confirme el número de cada una. Mientras tanto, el botón de citaciones de arriba lleva
+            a la agenda de todas. Los nombres y horarios provienen de prensa del 17 de marzo de
+            2026 y están pendientes de contraste contra el sitio oficial.
+        </div>
+    </section>
+
+    <!-- SENADO -->
+    <section class="cong-section" id="senado">
+        <div class="inst-tag">Segunda cámara</div>
+        <h2>Senado</h2>
+        <p>27 comisiones permanentes según el artículo 27 de su Reglamento, de cinco senadores cada una. Cada senador debe pertenecer al menos a una.</p>
+
+        <a class="cong-oficial" href="https://senado.cl/actividad-legislativa/comisiones" target="_blank" rel="noopener">
+            <i class="fas fa-landmark"></i> Ver las comisiones en senado.cl
+        </a>
+
+        <table class="cong-tabla">
+            <thead><tr><th>Comisión</th><th>Atingencia</th><th>N°</th></tr></thead>
+            <tbody>
+                <tr><td class="com-nombre">De Vivienda y Urbanismo</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">14ª</td></tr>
+                <tr><td class="com-nombre">De Medio Ambiente, Cambio Climático y Bienes Nacionales</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">10ª</td></tr>
+                <tr><td class="com-nombre">De Recursos Hídricos, Desertificación y Sequía</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">23ª</td></tr>
+                <tr><td class="com-nombre">De Obras Públicas</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">8ª</td></tr>
+                <tr><td class="com-nombre">De Gobierno, Descentralización y Regionalización</td><td><span class="chip chip-alta">Alta</span></td><td class="com-num">1ª</td></tr>
+                <tr><td class="com-nombre">De Minería y Energía</td><td><span class="chip chip-media">Media</span></td><td class="com-num">13ª</td></tr>
+                <tr><td class="com-nombre">De Agricultura</td><td><span class="chip chip-media">Media</span></td><td class="com-num">9ª</td></tr>
+                <tr><td class="com-nombre">De Intereses Marítimos, Pesca y Acuicultura</td><td><span class="chip chip-media">Media</span></td><td class="com-num">17ª</td></tr>
+                <tr><td class="com-nombre">De Transportes y Telecomunicaciones</td><td><span class="chip chip-media">Media</span></td><td class="com-num">15ª</td></tr>
+                <tr><td class="com-nombre">De Educación</td><td><span class="chip chip-media">Media</span></td><td class="com-num">6ª</td></tr>
+                <tr><td class="com-nombre">De Desafíos del Futuro, Ciencia, Tecnología e Innovación</td><td><span class="chip chip-media">Media</span></td><td class="com-num">21ª</td></tr>
+                <tr><td class="com-nombre">De Derechos Humanos, Nacionalidad y Ciudadanía</td><td><span class="chip chip-media">Media</span></td><td class="com-num">16ª</td></tr>
+                <tr><td class="com-nombre">De Seguridad Pública</td><td><span class="chip chip-media">Media</span></td><td class="com-num">22ª</td></tr>
+                <tr><td class="com-nombre">De Hacienda</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-num">5ª</td></tr>
+                <tr><td class="com-nombre">De Constitución, Legislación, Justicia y Reglamento</td><td><span class="chip chip-inst">Instrumental</span></td><td class="com-num">3ª</td></tr>
+                <tr><td class="com-nombre">De Relaciones Exteriores</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">2ª</td></tr>
+                <tr><td class="com-nombre">De Economía</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">4ª</td></tr>
+                <tr><td class="com-nombre">De Defensa Nacional</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">7ª</td></tr>
+                <tr><td class="com-nombre">De Trabajo y Previsión Social</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">11ª</td></tr>
+                <tr><td class="com-nombre">De Salud</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">12ª</td></tr>
+                <tr><td class="com-nombre">De Régimen Interior</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">18ª</td></tr>
+                <tr><td class="com-nombre">Revisora de Cuentas</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">19ª</td></tr>
+                <tr><td class="com-nombre">De Ética y Transparencia del Senado</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">20ª</td></tr>
+                <tr><td class="com-nombre">De la Mujer y Equidad de Género</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">24ª</td></tr>
+                <tr><td class="com-nombre">Del Adulto Mayor y Discapacidad</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">25ª</td></tr>
+                <tr><td class="com-nombre">De Cultura, Patrimonio, Artes, Deportes y Recreación</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">26ª</td></tr>
+                <tr><td class="com-nombre">De Familia, Infancia y Adolescencia</td><td><span class="chip chip-baja">Baja</span></td><td class="com-num">27ª</td></tr>
+            </tbody>
+        </table>
+
+        <div class="note-box" style="margin-top:1.6rem">
+            <strong>Regla a tener presente:</strong> el mismo artículo 27 dispone que la Comisión de
+            Hacienda informe todo proyecto en lo relativo a su incidencia presupuestaria y que
+            indique la fuente de los recursos. Cualquier propuesta del Colegio que implique gasto
+            pasa igual por ahí, así que conviene llevar el costo estimado desde el principio.
+        </div>
+    </section>
+
+    <!-- ASIMETRÍAS -->
+    <section class="cong-section" id="asimetrias">
+        <div class="inst-tag">Lo que obliga a cambiar de interlocutor</div>
+        <h2>Dónde no calzan las dos cámaras</h2>
+        <p>Seguir un proyecto en su segundo trámite no es repetir la gestión: en varios temas no hay comisión equivalente y el mismo informe necesita otro encuadre.</p>
+        <div class="asim-grid">
+            <div class="asim-card">
+                <strong>Riesgo y desastres</strong>
+                <span>La Cámara tiene comisión propia de Emergencia, Desastres y Bomberos. El Senado no contempla ninguna de desastres, así que la materia cae en Gobierno y Descentralización o en Seguridad Pública según cómo se encuadre el proyecto. Es la asimetría más relevante, porque la gestión del riesgo es campo laboral directo.</span>
+            </div>
+            <div class="asim-card">
+                <strong>Bienes nacionales</strong>
+                <span>En la Cámara van con Vivienda y Desarrollo Urbano; en el Senado, con Medio Ambiente y Cambio Climático. Un proyecto sobre terrenos fiscales cambia de mundo al pasar de una cámara a la otra.</span>
+            </div>
+            <div class="asim-card">
+                <strong>Zonas extremas</strong>
+                <span>La Cámara tiene Zonas Extremas y Antártica Chilena. El Senado no tiene equivalente: la escala regional se ve en Gobierno, Descentralización y Regionalización.</span>
+            </div>
+            <div class="asim-card">
+                <strong>Obras públicas y transporte</strong>
+                <span>La Cámara los fusiona en una sola comisión. El Senado los separa en la 8ª y la 15ª, de modo que un proyecto de infraestructura puede necesitar dos audiencias.</span>
+            </div>
+            <div class="asim-card">
+                <strong>Pueblos originarios</strong>
+                <span>La Cámara los nombra explícitamente junto a derechos humanos. El Senado habla de derechos humanos, nacionalidad y ciudadanía, sin mención indígena. Importa para consulta indígena y datos territoriales de comunidades.</span>
+            </div>
+            <div class="asim-card">
+                <strong>Agua</strong>
+                <span>Es de las pocas que sí calza: Recursos Hídricos y Desertificación en la Cámara, Recursos Hídricos, Desertificación y Sequía en el Senado. Un mismo informe sirve para las dos.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMAS -->
+    <section class="cong-section" id="temas">
+        <div class="inst-tag">Agenda propia</div>
+        <h2>Temas a seguir</h2>
+        <p>Las materias donde el Colegio tiene algo técnico que decir. No son proyectos de ley en trámite: son los frentes que se vigilan.</p>
+        <div class="asim-grid">
+            <div class="asim-card"><strong>Ordenamiento territorial</strong><span>Chile no tiene ley de ordenamiento territorial y la planificación se reparte entre la LGUC, los PROT y los instrumentos sectoriales. Es donde la profesión más tiene que aportar y menos institucionalidad la respalda.</span></div>
+            <div class="asim-card"><strong>Evaluación ambiental</strong><span>Línea de base, área de influencia y efectos sinérgicos son definiciones geográficas antes que jurídicas.</span></div>
+            <div class="asim-card"><strong>Gestión del riesgo</strong><span>Implementación de SENAPRED, planes comunales de emergencia y obligatoriedad de los mapas de amenaza en los instrumentos de planificación.</span></div>
+            <div class="asim-card"><strong>Agua</strong><span>La cuenca como unidad de gestión, acuíferos y zonas de escasez hídrica.</span></div>
+            <div class="asim-card"><strong>Descentralización</strong><span>Competencias de los gobiernos regionales, fuerza vinculante de los PROT y financiamiento regional.</span></div>
+            <div class="asim-card"><strong>Borde costero</strong><span>Zonificación, usos múltiples, erosión y retroceso de playas.</span></div>
+            <div class="asim-card"><strong>Suelo rural</strong><span>Cambio de uso de suelo, parcelaciones y subdivisión predial.</span></div>
+            <div class="asim-card"><strong>Catastro y datos</strong><span>Infraestructura de datos geoespaciales, datos abiertos, cartografía oficial y quién la valida.</span></div>
+            <div class="asim-card"><strong>Educación superior</strong><span>Acreditación de carreras de geografía y reconocimiento del título en los registros de consultores del Estado.</span></div>
+        </div>
+
+        <div class="note-box" style="margin-top:1.8rem">
+            <strong>Cómo se interviene:</strong> nunca se opina sin informe técnico firmado, de
+            máximo 3 páginas y con cartografía. La minuta para comisión son 2 páginas: problema,
+            datos y propuesta artículo por artículo. La solicitud de audiencia por Ley de Lobby
+            20.730 se responde en 3 días hábiles y la reunión queda registrada públicamente.
+        </div>
+    </section>
+</main>
+
+{{> footer-simple}}
+
+{{> nav-script}}
+
+</body>
+</html>
