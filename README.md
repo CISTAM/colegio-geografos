@@ -42,10 +42,22 @@ npm run build   # regenera todos los .html en la raíz
 Y se commitean tanto las plantillas como los `.html` generados: el host sirve los `.html`, no
 entiende Mustache, así que el resultado del build tiene que quedar en el repo.
 
-**Dónde se publica:** en un host con funciones serverless, porque `api/crear-preferencia.js`
-corre en el servidor. El resto del README asume Vercel (ver "Configuración del pago"). GitHub
-Pages serviría los `.html` sin problema, pero no puede correr esa función: el pago de la cuota
-de incorporación quedaría muerto.
+**Dónde se publica hoy:** en GitHub Pages, desde `main`, en
+<https://dannlebeau.github.io/colegio-geografos/>, y el sitio es público. Cada push a `main` lo
+vuelve a desplegar.
+
+**El problema de publicarlo ahí:** GitHub Pages sirve archivos estáticos y nada más, así que no
+corre `api/crear-preferencia.js`. En la página publicada, el botón "Pagar cuota de
+incorporación" nunca va a funcionar: responde "No se pudo iniciar el pago. Intenta de nuevo en
+unos segundos", que invita a reintentar algo que no puede funcionar nunca. Son dos cosas
+sumadas: no hay servidor donde corra la función, y además `unete.html` la llama en
+`/api/crear-preferencia`, una ruta desde la raíz del dominio, que bajo `/colegio-geografos/` ni
+siquiera apunta dentro del proyecto.
+
+Para que el pago funcione hay que publicar el sitio en un host con funciones serverless, que es
+lo que asume el resto de este README (ver "Configuración del pago"). Mientras eso no se decida,
+lo honesto es que el botón diga que el pago todavía no está habilitado, en vez de fallar como si
+fuera un problema pasajero.
 
 ## Qué incluye cada página
 

@@ -24,8 +24,11 @@ y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
 ### Fixed
 
 - El README se contradecía sobre dónde se publica el sitio: decía que lo sirve GitHub Pages
-  mientras el resto del archivo configura Vercel. GitHub Pages no puede correr
-  `api/crear-preferencia.js`, así que el pago de la cuota quedaría muerto. Queda explicado.
+  mientras el resto del archivo configura Vercel. Comprobado contra el repositorio: GitHub Pages
+  está activo y despliega `main` en <https://dannlebeau.github.io/colegio-geografos/>, con el
+  sitio público. Queda escrito eso y, con ello, que ahí el pago de la cuota no puede funcionar,
+  porque Pages no corre `api/crear-preferencia.js` y además `unete.html` la llama en una ruta
+  desde la raíz del dominio que bajo `/colegio-geografos/` no apunta al proyecto.
 
 ## [1.2.0] - 2026-12-27
 
