@@ -1,0 +1,27 @@
+# Changelog
+
+Todos los cambios notables de este proyecto se documentan en este archivo.
+
+El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
+y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
+
+## [1.0.1] - 2026-12-27
+
+### Added
+
+- `docs/plan-gremial-2026.md`: prompt del plan de trabajo gremial (representación ante
+  autoridades, defensa de socios, ética profesional y revista científica), archivado sin
+  editar para ejecutarlo y revisarlo jurídicamente antes de presentarlo a la directiva.
+- `CHANGELOG.md`, con el estado previo del repositorio registrado como 1.0.0.
+
+## [1.0.0] - 2026-07-28
+
+### Added
+
+- Propuesta de sitio para el Colegio de Geógrafas y Geógrafos de Chile A.G.: 11 páginas
+  generadas con Mustache desde `templates/`, menú Institución, capítulos regionales,
+  publicidad, estudios, afiliación con pago vía MercadoPago, credencial digital con QR y
+  guía de uso responsable de IA en el ejercicio profesional.
+
+[1.0.1]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/dannlebeau/colegio-geografos/releases/tag/v1.0.0
