@@ -5,6 +5,16 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.2] - 2026-12-27
+
+### Added
+
+- `docs/comisiones-congreso.md`: catastro de las comisiones permanentes de la Cámara de
+  Diputadas y Diputados (período 2026-2030, con día y hora de sesión) y del Senado (artículo
+  27 de su Reglamento), con la atingencia de cada una para la geografía, las asimetrías entre
+  ambas cámaras, los temas a monitorear y una tabla de seguimiento legislativo. Insumo del
+  punto 1.4 del plan de trabajo gremial.
+
 ## [1.0.1] - 2026-12-27
 
 ### Added
@@ -23,5 +33,6 @@ y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
   publicidad, estudios, afiliación con pago vía MercadoPago, credencial digital con QR y
   guía de uso responsable de IA en el ejercicio profesional.
 
+[1.0.2]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dannlebeau/colegio-geografos/releases/tag/v1.0.0
