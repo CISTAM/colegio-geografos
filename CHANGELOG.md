@@ -5,6 +5,28 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.3.1] - 2026-12-27
+
+### Added
+
+- Archivos base que el repo no tenía: `AGENTS.md` con las reglas del proyecto, `CLAUDE.md` con
+  lo propio de Claude Code, y `.github/` con el check de changelog, el escaneo de seguridad
+  (zizmor y gitleaks), la etiqueta por versión y Dependabot para las Actions. Copiados de las
+  plantillas comunes, con las Actions fijadas por SHA y permisos mínimos.
+- Secciones `Contribuir` y `Licencia` en el README, que no las tenía.
+
+### Changed
+
+- La licencia declarada pasa de `ISC`, que era el valor por omisión de npm, a `UNLICENSED`, que
+  es lo que corresponde a un repositorio privado del Colegio.
+- `.gitignore` ignora `.vscode/`, para que una configuración de editor no entre al repo.
+
+### Fixed
+
+- El README se contradecía sobre dónde se publica el sitio: decía que lo sirve GitHub Pages
+  mientras el resto del archivo configura Vercel. GitHub Pages no puede correr
+  `api/crear-preferencia.js`, así que el pago de la cuota quedaría muerto. Queda explicado.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added
@@ -68,6 +90,7 @@ y el versionado sigue [Versionado Semántico](https://semver.org/lang/es/).
   publicidad, estudios, afiliación con pago vía MercadoPago, credencial digital con QR y
   guía de uso responsable de IA en el ejercicio profesional.
 
+[1.3.1]: https://github.com/dannlebeau/colegio-geografos/compare/v1.3.0...v1.3.1
 [1.2.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/dannlebeau/colegio-geografos/compare/v1.0.1...v1.0.2

@@ -39,8 +39,13 @@ npm install     # solo la primera vez
 npm run build   # regenera todos los .html en la raíz
 ```
 
-Y se commitean tanto las plantillas como los `.html` generados: GitHub Pages sirve los
-`.html`, no entiende Mustache, así que el resultado del build tiene que quedar en el repo.
+Y se commitean tanto las plantillas como los `.html` generados: el host sirve los `.html`, no
+entiende Mustache, así que el resultado del build tiene que quedar en el repo.
+
+**Dónde se publica:** en un host con funciones serverless, porque `api/crear-preferencia.js`
+corre en el servidor. El resto del README asume Vercel (ver "Configuración del pago"). GitHub
+Pages serviría los `.html` sin problema, pero no puede correr esa función: el pago de la cuota
+de incorporación quedaría muerto.
 
 ## Qué incluye cada página
 
@@ -224,3 +229,17 @@ buscador demo de `registro.html`) funciona igual sirviéndolo con cualquier serv
 ```bash
 npx serve .
 ```
+
+## Contribuir
+
+Todo cambio va en una rama y llega por pull request; nadie commitea directo a `main`. Las
+convenciones de ramas, commits y changelog están en [`AGENTS.md`](AGENTS.md). Antes de abrir el
+PR hay que correr `npm run build` y dejar en el mismo commit las plantillas y los `.html`
+generados.
+
+Las decisiones de contenido (datos institucionales, precios, dominio, logo) no se resuelven en
+un PR: las toma la directiva del Colegio.
+
+## Licencia
+
+`UNLICENSED`. Repositorio privado del Colegio de Geógrafas y Geógrafos de Chile A.G.
